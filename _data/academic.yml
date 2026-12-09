@@ -1,38 +1,33 @@
-services: '### Journal reviewer
+services: |-
+  ### Journal reviewer
 
   - IEEE Transactions on Intelligent Transportation Systems
-
   - IEEE Network
-
+  - Scientific Reports
   - IEEE Internet of Things Magazine
-
   - IEEE Open Journal of the Communications Society
-
 
   ### Technical program committee member
 
   - IEEE ICC 2026 and 2027 — Wireless Communications
-
   - IEEE WCNC 2027 — Track 4
-
   - IEEE PIMRC 2025 — Mobile and Wireless Networks
-
 
   ### Special session co-chair
 
-  “Goal-Oriented Real-Time Communications toward 6G”, IEEE RFAT 2025 and 2026.'
-teaching: 'Teaching assistant at Harbin Institute of Technology, Shenzhen.
+  “Goal-Oriented Real-Time Communications toward 6G”, IEEE RFAT 2025 and 2026.
+teaching: >-
+  Teaching assistant at Harbin Institute of Technology, Shenzhen.
 
 
   - **Signals and Systems** — undergraduate course, five years.
 
-  - **Channel Modeling, Estimation, and Equalization** — master''s course, two years.
+  - **Channel Modeling, Estimation, and Equalization** — master's course, two
+  years.
 
-  - **Channel Theory and Simulation** — doctoral course, two years.'
-honors: '- **2022** — Outstanding Graduate, Harbin Institute of Technology
-
+  - **Channel Theory and Simulation** — doctoral course, two years.
+honors: |-
+  - **2022** — Outstanding Graduate, Harbin Institute of Technology
   - **2021** — National Scholarship
-
   - **2019** — Outstanding Graduate of Shandong Province
-
-  - **2019** — Outstanding Graduate, Shandong University'
+  - **2019** — Outstanding Graduate, Shandong University
