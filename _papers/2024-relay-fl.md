@@ -2,6 +2,7 @@
 title: Cooperative Relay Assisted Federated Learning over Fading Channels
 authors: Zhihao Dong, Xu Zhu, Jie Cao, Yufei Jiang, and Vincent K. N. Lau
 year: 2024
+topic: wireless-fl
 type: conference
 venue: IEEE VTC Spring
 venue_short: IEEE VTC Spring

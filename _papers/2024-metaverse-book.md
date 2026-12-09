@@ -2,6 +2,7 @@
 title: 'Federated Learning for the Metaverse: Leveraging Artificial Intelligence for Enhanced Data Privacy and Efficiency'
 authors: Zhihao Dong, Jie Cao, Xu Zhu, et al.
 year: 2024
+topic: wireless-fl
 type: book
 venue: Advanced Metaverse Wireless Communication Systems
 venue_short: ''

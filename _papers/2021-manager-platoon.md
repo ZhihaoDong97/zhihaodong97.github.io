@@ -2,6 +2,7 @@
 title: Manager Selection and Resource Allocation for 5G-V2X Platoon Systems with Finite Blocklength
 authors: Zhihao Dong, Xu Zhu, Yufei Jiang, et al.
 year: 2021
+topic: vehicular
 type: conference
 venue: IEEE WCNC
 venue_short: ''

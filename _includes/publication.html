@@ -1,0 +1,6 @@
+<li class="publication" data-topic="{{ include.topic | escape }}" data-year="{{ include.paper.year }}">
+  <h4>{% if include.paper.link and include.paper.link != '' %}<a href="{{ include.paper.link | escape }}" target="_blank" rel="noopener noreferrer">{{ include.paper.title | escape }}</a>{% else %}{{ include.paper.title | escape }}{% endif %}</h4>
+  <p class="authors">{{ include.paper.authors | escape | replace: 'Zhihao Dong', '<strong>Zhihao Dong</strong>' }}</p>
+  <p class="venue"><em>{{ include.paper.venue | escape }}</em>{% if include.paper.details and include.paper.details != '' %}, {{ include.paper.details | escape }}{% endif %}</p>
+  <p class="paper-links">{% include paper-links.html paper=include.paper %}</p>
+</li>

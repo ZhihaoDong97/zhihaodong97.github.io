@@ -2,6 +2,7 @@
 title: Device Selection and AP Association for Scalable Cell-Free Federated Learning with Non-IID Data
 authors: Zhihao Dong, Xu Zhu, Jie Cao, et al.
 year: 2026
+topic: wireless-fl
 type: conference
 venue: IEEE VTC Spring
 venue_short: ''

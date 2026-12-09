@@ -1,0 +1,1 @@
+<ul class="experience-list">{% for item in include.items %}<li><span class="period">{{ item.period | escape }}</span><div><h3>{{ item.role | escape }}</h3><p>{{ item.institution | escape }}</p><div class="detail">{{ item.details | markdownify }}</div></div></li>{% endfor %}</ul>

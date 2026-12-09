@@ -2,6 +2,7 @@
 title: Dynamic Manager Selection Assisted Resource Allocation in URLLC With Finite Block Length for 5G-V2X Platoons
 authors: Zhihao Dong, Xu Zhu, Yufei Jiang, et al.
 year: 2022
+topic: vehicular
 type: journal
 venue: IEEE Transactions on Vehicular Technology
 venue_short: ''

@@ -2,6 +2,7 @@
 title: 'Federated Learning Over Device-Centric Cell-Free Networks: A Long-Term Perspective'
 authors: Zhihao Dong, Xu Zhu, Jie Cao, Chen-Khong Tham, Zhaohui Yang, and Vincent K. N. Lau
 year: 2026
+topic: wireless-fl
 type: journal
 venue: IEEE Transactions on Wireless Communications
 venue_short: IEEE Transactions on Wireless Communications

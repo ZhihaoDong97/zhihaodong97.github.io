@@ -1,0 +1,9 @@
+- id: wireless-fl
+  label: Wireless Federated Learning
+  short_label: Wireless FL
+- id: task-oriented
+  label: Task-Oriented Communications
+  short_label: Task-Oriented
+- id: vehicular
+  label: Vehicular Communications
+  short_label: Vehicular

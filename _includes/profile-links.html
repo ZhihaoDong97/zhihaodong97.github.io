@@ -1,0 +1,10 @@
+<nav class="contact-block" aria-label="Contact and academic profiles">
+  <div class="profile-links">
+    {% assign email = site.data.profile.email | strip %}{% if email != '' %}<a href="mailto:{{ email | escape }}" aria-label="Email: {{ email | escape }}" title="{{ email | escape }}">{% include icons/email.svg %}</a>{% endif %}
+    {% assign scholar = site.data.profile.scholar | strip %}{% if scholar != '' %}<a href="{{ scholar | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar">{% include icons/google-scholar.svg %}</a>{% endif %}
+    {% assign github = site.data.profile.github | strip %}{% if github != '' %}<a href="{{ github | escape }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">{% include icons/github.svg %}</a>{% endif %}
+    {% assign ieee = site.data.profile.ieee | strip %}{% if ieee != '' %}<a href="{{ ieee | escape }}" target="_blank" rel="noopener noreferrer" aria-label="IEEE Xplore" title="IEEE Xplore">{% include icons/ieee.svg %}</a>{% endif %}
+    {% assign researchgate = site.data.profile.researchgate | strip %}{% if researchgate != '' %}<a href="{{ researchgate | escape }}" target="_blank" rel="noopener noreferrer" aria-label="ResearchGate" title="ResearchGate">{% include icons/researchgate.svg %}</a>{% endif %}
+  </div>
+  {% if site.data.profile.cv and site.data.profile.cv != '' %}<a class="cv-link" href="{{ site.data.profile.cv | relative_url | escape }}">Curriculum Vitae</a>{% endif %}
+</nav>

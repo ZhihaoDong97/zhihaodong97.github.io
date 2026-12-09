@@ -2,6 +2,7 @@
 title: CoMP-Based Seamless Handover and Resource Allocation for 5G-V2X Platoon Systems
 authors: Zhihao Dong, Xu Zhu, Yufei Jiang, et al.
 year: 2022
+topic: vehicular
 type: conference
 venue: IEEE ICC
 venue_short: ''

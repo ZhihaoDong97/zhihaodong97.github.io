@@ -2,6 +2,7 @@
 title: 'Task-Oriented Communications for Industrial Metaverse: Key Techniques and Open Challenges'
 authors: Zhihao Dong, Xu Zhu, Jie Cao, et al.
 year: 2023
+topic: task-oriented
 type: journal
 venue: IEEE Internet of Things Magazine
 venue_short: ''

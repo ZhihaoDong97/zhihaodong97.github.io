@@ -24,22 +24,20 @@
       <div class="identity-text">
         <h1>{{ site.data.profile.name | escape }}</h1>
         <p class="name-cn" lang="zh-CN">{{ site.data.profile.chinese_name | escape }}</p>
-        <p class="degree">{{ site.data.profile.degree | escape }}</p>
-        <p class="discipline">{{ site.data.profile.discipline | escape }}</p>
-        <p class="affiliation">{{ site.data.profile.affiliation | escape }}</p>
       </div>
     </div>
-    <div class="profile-links">
-      <a class="email" href="mailto:{{ site.data.profile.email | escape }}">{{ site.data.profile.email | escape }}</a>
-      <p>{% if site.data.profile.scholar != '' %}<a href="{{ site.data.profile.scholar | escape }}" target="_blank" rel="noopener noreferrer">Google Scholar</a>{% endif %}{% if site.data.profile.github != '' %}<span aria-hidden="true"> · </span><a href="{{ site.data.profile.github | escape }}" target="_blank" rel="noopener noreferrer">GitHub</a>{% endif %}{% if site.data.profile.cv and site.data.profile.cv != '' %}<span aria-hidden="true"> · </span><a href="{{ site.data.profile.cv | relative_url | escape }}">CV</a>{% endif %}</p>
+    <div class="credentials">
+      <p class="degree">{{ site.data.profile.degree | escape }}</p>
+      <p class="discipline">{{ site.data.profile.discipline | escape }}</p>
+      <p class="affiliation">{{ site.data.profile.affiliation | escape }}</p>
     </div>
+    {% include profile-links.html %}
     <nav class="navigation" aria-label="Sections">
       <a href="#about" aria-current="location">About Me</a>
       {% if site.data.news.size > 0 %}<a href="#news">News</a>{% endif %}
-      {% assign featured = site.papers | where: 'featured', true | where_exp: 'paper', 'paper.hidden != true' | sort: 'featured_order' %}
-      {% if featured.size > 0 %}<a href="#research">Selected Research</a>{% endif %}
       <a href="#publications">Publications</a>
-      <a href="#education">Education &amp; Experience</a>
+      {% if site.data.education.size > 0 %}<a href="#education">Education</a>{% endif %}
+      {% if site.data.research_experience.size > 0 %}<a href="#experience">Research Experience</a>{% endif %}
       <a href="#services">Academic Services</a>
       <a href="#teaching">Teaching</a>
       <a href="#honors">Honors &amp; Awards</a>
@@ -58,51 +56,41 @@
       </div>
     </section>
     {% endif %}
-    {% if featured.size > 0 %}
-    <section id="research" aria-labelledby="research-heading">
-      <h2 id="research-heading">Selected Research</h2>
-      {% for paper in featured %}
-      <article class="research{% unless paper.image and paper.image != '' %} research-text-only{% endunless %}">
-        {% if paper.image and paper.image != '' %}<img class="research-image" src="{{ paper.image | relative_url | escape }}" alt="{{ paper.image_alt | escape }}" loading="lazy">{% endif %}
-        <div><h3>{% if paper.link and paper.link != '' %}<a href="{{ paper.link | escape }}" target="_blank" rel="noopener noreferrer">{{ paper.title | escape }}</a>{% else %}{{ paper.title | escape }}{% endif %}</h3>
-          <p class="research-venue">{{ paper.venue_short | default: paper.venue | escape }}, {{ paper.year }}</p>
-          <div class="research-summary">{{ paper.summary | markdownify }}</div>
-          <p class="paper-links">{% include paper-links.html paper=paper %}</p>
-        </div>
-      </article>
-      {% endfor %}
-    </section>
-    {% endif %}
     <section id="publications" aria-labelledby="publications-heading">
       <h2 id="publications-heading">Publications</h2>
       <p class="publication-note">Selected first-author publications and a book chapter. See <a href="{{ site.data.profile.scholar | escape }}" target="_blank" rel="noopener noreferrer">Google Scholar</a> for the full list.</p>
+      {% assign papers = site.papers | where_exp: 'paper', 'paper.hidden != true' | sort: 'year' | reverse %}
+      {% assign topic_ids = site.data.topics | map: 'id' %}
+      {% capture other_papers %}{% for paper in papers %}{% unless topic_ids contains paper.topic %}{% include publication.html paper=paper topic='other' %}{% endunless %}{% endfor %}{% endcapture %}
+      {% assign other_papers = other_papers | strip %}
       <div class="publication-controls" hidden>
-        <div class="filters" role="group" aria-label="Publication type">
-          <button type="button" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" data-filter="journal" aria-pressed="false">Journals</button>
-          <button type="button" data-filter="conference" aria-pressed="false">Conferences</button>
-          <button type="button" data-filter="book" aria-pressed="false">Book chapter</button>
+        <div class="filters" role="group" aria-label="Research topic">
+          <button type="button" data-filter="all" aria-pressed="true" aria-controls="publication-results">All</button>
+          {% for topic in site.data.topics %}{% assign topic_papers = papers | where: 'topic', topic.id %}{% if topic_papers.size > 0 %}
+          <button type="button" data-filter="{{ topic.id | escape }}" aria-pressed="false" aria-controls="publication-results">{{ topic.short_label | escape }}</button>
+          {% endif %}{% endfor %}
+          {% if other_papers != '' %}<button type="button" data-filter="other" aria-pressed="false" aria-controls="publication-results">Other</button>{% endif %}
         </div>
         <label class="search"><span class="sr-only">Search publications</span><input type="search" id="publication-search" placeholder="Search publications" autocomplete="off"></label>
       </div>
       <p class="sr-only" id="publication-count" role="status" aria-live="polite"></p>
-      {% assign papers = site.papers | where_exp: 'paper', 'paper.hidden != true' | sort: 'year' | reverse %}
-      {% assign years = papers | group_by: 'year' %}
-      {% for group in years %}
-      <div class="publication-year"><h3 class="year-heading">{{ group.name }}</h3><ol class="publication-list">
-        {% for paper in group.items %}<li class="publication" data-kind="{{ paper.type | escape }}" data-year="{{ paper.year }}">
-          <h4>{% if paper.link and paper.link != '' %}<a href="{{ paper.link | escape }}" target="_blank" rel="noopener noreferrer">{{ paper.title | escape }}</a>{% else %}{{ paper.title | escape }}{% endif %}</h4>
-          <p class="authors">{{ paper.authors | escape | replace: 'Zhihao Dong', '<strong>Zhihao Dong</strong>' }}</p>
-          <p class="venue"><em>{{ paper.venue | escape }}</em>{% if paper.details and paper.details != '' %}, {{ paper.details | escape }}{% endif %}</p>
-          <p class="paper-links">{% include paper-links.html paper=paper %}</p>
-        </li>{% endfor %}
-      </ol></div>{% endfor %}
+      <div id="publication-results">
+      {% for topic in site.data.topics %}{% assign topic_papers = papers | where: 'topic', topic.id %}{% if topic_papers.size > 0 %}
+      <div class="publication-topic" data-label="{{ topic.label | escape }}"><h3 class="topic-heading">{{ topic.label | escape }}</h3><ol class="publication-list">
+        {% for paper in topic_papers %}{% include publication.html paper=paper topic=topic.id %}{% endfor %}
+      </ol></div>{% endif %}{% endfor %}
+      {% if other_papers != '' %}<div class="publication-topic" data-label="Other Publications"><h3 class="topic-heading">Other Publications</h3><ol class="publication-list">{{ other_papers }}</ol></div>{% endif %}
+      </div>
       <p id="no-results" hidden>No matching publications.</p>
     </section>
-    <section id="education" aria-labelledby="education-heading">
-      <h2 id="education-heading">Education &amp; Experience</h2>
-      <ul class="experience-list">{% for item in site.data.experience %}<li><span class="period">{{ item.period | escape }}</span><div><h3>{{ item.role | escape }}</h3><p>{{ item.institution | escape }}</p><div class="detail">{{ item.details | markdownify }}</div></div></li>{% endfor %}</ul>
-    </section>
+    {% if site.data.education.size > 0 %}<section id="education" aria-labelledby="education-heading">
+      <h2 id="education-heading">Education</h2>
+      {% include experience-list.html items=site.data.education %}
+    </section>{% endif %}
+    {% if site.data.research_experience.size > 0 %}<section id="experience" aria-labelledby="experience-heading">
+      <h2 id="experience-heading">Research Experience</h2>
+      {% include experience-list.html items=site.data.research_experience %}
+    </section>{% endif %}
     <section id="services" aria-labelledby="services-heading"><h2 id="services-heading">Academic Services</h2><div class="prose service-prose">{{ site.data.academic.services | markdownify }}</div></section>
     <section id="teaching" aria-labelledby="teaching-heading"><h2 id="teaching-heading">Teaching</h2><div class="prose">{{ site.data.academic.teaching | markdownify }}</div></section>
     <section id="honors" aria-labelledby="honors-heading"><h2 id="honors-heading">Honors &amp; Awards</h2><div class="prose">{{ site.data.academic.honors | markdownify }}</div></section>

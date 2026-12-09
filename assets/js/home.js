@@ -1,7 +1,7 @@
 (() => {
   const controls = document.querySelector('.publication-controls');
   const papers = [...document.querySelectorAll('.publication')];
-  const groups = [...document.querySelectorAll('.publication-year')];
+  const groups = [...document.querySelectorAll('.publication-topic')];
   const buttons = [...document.querySelectorAll('[data-filter]')];
   const search = document.querySelector('#publication-search');
   let selected = 'all';
@@ -9,14 +9,16 @@
     const terms = search.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
     let count = 0;
     papers.forEach(paper => {
-      const haystack = `${paper.textContent} ${paper.dataset.year}`.toLocaleLowerCase();
-      const visible = (selected === 'all' || paper.dataset.kind === selected) && terms.every(term => haystack.includes(term));
+      const topic = paper.closest('.publication-topic').dataset.label;
+      const haystack = `${paper.textContent} ${paper.dataset.year} ${topic}`.toLocaleLowerCase();
+      const visible = (selected === 'all' || paper.dataset.topic === selected) && terms.every(term => haystack.includes(term));
       paper.hidden = !visible;
       if (visible) count++;
     });
     groups.forEach(group => { group.hidden = !group.querySelector('.publication:not([hidden])'); });
     document.querySelector('#no-results').hidden = count > 0;
     document.querySelector('#publication-count').textContent = `${count} publication${count === 1 ? '' : 's'} shown`;
+    requestAnimationFrame(updateNav);
   }
   if (controls && search) {
     controls.hidden = false;
