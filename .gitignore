@@ -1,0 +1,10 @@
+_site/
+dist/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+.bundle/
+vendor/
+.openai/
+.DS_Store
+

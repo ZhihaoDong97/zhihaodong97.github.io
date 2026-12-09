@@ -1,0 +1,199 @@
+media:
+- name: images
+  label: 照片与研究配图
+  input: assets/images
+  output: /assets/images
+- name: documents
+  label: PDF 与附件
+  input: assets/files
+  output: /assets/files
+content:
+- name: profile
+  label: 个人信息
+  type: file
+  path: _data/profile.yml
+  fields:
+  - name: name
+    label: 英文姓名
+    type: string
+    required: true
+  - name: chinese_name
+    label: 中文姓名
+    type: string
+  - name: degree
+    label: 学位
+    type: string
+  - name: discipline
+    label: 专业
+    type: string
+  - name: affiliation
+    label: 学校或单位
+    type: string
+  - name: email
+    label: 联系邮箱
+    type: string
+    required: true
+  - name: portrait
+    label: 个人照片
+    type: image
+    options:
+      media: images
+  - name: scholar
+    label: Google Scholar 链接
+    type: string
+  - name: github
+    label: GitHub 链接
+    type: string
+  - name: cv
+    label: 公开版简历 PDF（可选）
+    type: file
+    options:
+      media: documents
+    description: 仅上传适合公开的简历，留空则不显示 CV 链接。
+  - name: description
+    label: 搜索引擎中的简介
+    type: text
+- name: about
+  label: 个人简介
+  type: file
+  path: _data/about.yml
+  fields:
+  - name: body
+    label: 简介正文
+    type: rich-text
+- name: news
+  label: 最新动态
+  type: file
+  path: _data/news.yml
+  fields:
+  - name: date
+    label: 日期
+    type: string
+    description: 例如 2026.12；按页面显示顺序排列。
+  - name: body
+    label: 动态内容
+    type: rich-text
+  list: true
+- name: papers
+  label: 论文与著作
+  type: collection
+  path: _papers
+  filename: '{primary}.md'
+  subfolders: false
+  create:
+    label: 新增论文
+  view:
+    primary: title
+    fields:
+    - title
+    - year
+    - venue
+    - featured
+  fields:
+  - name: title
+    label: 论文标题
+    type: string
+    required: true
+  - name: authors
+    label: 作者
+    type: string
+    required: true
+    description: 使用英文全名；Zhihao Dong 会自动加粗。
+  - name: year
+    label: 年份
+    type: number
+    required: true
+  - name: type
+    label: 类型
+    type: select
+    required: true
+    options:
+      values:
+      - value: journal
+        label: 期刊论文
+      - value: conference
+        label: 会议论文
+      - value: book
+        label: 书籍章节
+  - name: venue
+    label: 期刊 / 会议 / 书名
+    type: string
+    required: true
+  - name: venue_short
+    label: 代表作中的期刊或会议名称（可选）
+    type: string
+  - name: details
+    label: 卷期、页码、时间等
+    type: string
+  - name: link
+    label: 论文链接
+    type: string
+  - name: pdf
+    label: PDF 附件（可选）
+    type: file
+    options:
+      media: documents
+  - name: code
+    label: 代码链接（可选）
+    type: string
+  - name: featured
+    label: 作为代表作展示
+    type: boolean
+    default: false
+  - name: featured_order
+    label: 代表作顺序
+    type: number
+    default: 10
+    description: 数字小的排在前面，仅影响 Selected Research。
+  - name: image
+    label: 代表作配图（可选）
+    type: image
+    options:
+      media: images
+  - name: image_alt
+    label: 配图文字说明
+    type: string
+  - name: summary
+    label: 代表作简述
+    type: rich-text
+    description: 勾选“作为代表作展示”后，这段内容显示在配图旁。
+  - name: hidden
+    label: 暂不公开展示
+    type: boolean
+    default: false
+    description: 只控制网页展示；公开 GitHub 仓库中的文件仍可见。
+- name: experience
+  label: 教育与经历
+  type: file
+  path: _data/experience.yml
+  fields:
+  - name: period
+    label: 时间
+    type: string
+  - name: role
+    label: 学位或职务
+    type: string
+  - name: institution
+    label: 学校或机构
+    type: string
+  - name: details
+    label: 补充说明
+    type: rich-text
+  list: true
+- name: academic
+  label: 服务、教学与奖励
+  type: file
+  path: _data/academic.yml
+  fields:
+  - name: services
+    label: 学术服务
+    type: rich-text
+  - name: teaching
+    label: 教学经历
+    type: rich-text
+  - name: honors
+    label: 荣誉奖励
+    type: rich-text
+settings:
+  content:
+    merge: true

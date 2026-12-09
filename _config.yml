@@ -1,0 +1,22 @@
+title: Zhihao Dong | Academic Homepage
+description: Research in wireless federated learning, communication–computation resource optimization, and semantic communications.
+url: https://zhihaodong97.github.io
+baseurl: ""
+lang: en
+timezone: Asia/Shanghai
+markdown: kramdown
+highlighter: rouge
+collections:
+  papers:
+    output: false
+exclude:
+  - README.md
+  - CONTENT_GUIDE.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - dist
+  - .openai
+  - .pages.yml
+  - scripts
+

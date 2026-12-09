@@ -1,0 +1,4 @@
+{% if include.paper.link and include.paper.link != '' %}<a href="{{ include.paper.link | escape }}" target="_blank" rel="noopener noreferrer">[Paper]</a>{% endif %}
+{% if include.paper.pdf and include.paper.pdf != '' %}<a href="{{ include.paper.pdf | relative_url | escape }}" target="_blank" rel="noopener noreferrer">[PDF]</a>{% endif %}
+{% if include.paper.code and include.paper.code != '' %}<a href="{{ include.paper.code | escape }}" target="_blank" rel="noopener noreferrer">[Code]</a>{% endif %}
+

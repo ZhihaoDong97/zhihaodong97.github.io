@@ -1,0 +1,18 @@
+---
+title: 'Federated Learning for the Metaverse: Leveraging Artificial Intelligence for Enhanced Data Privacy and Efficiency'
+authors: Zhihao Dong, Jie Cao, Xu Zhu, et al.
+year: 2024
+type: book
+venue: Advanced Metaverse Wireless Communication Systems
+venue_short: ''
+details: IET, Chapter 12, pp. 319–350, December 2024.
+link: https://digital-library.theiet.org/doi/10.1049/PBTE112E_ch12
+pdf: ''
+code: ''
+featured: false
+featured_order: 10
+image: ''
+image_alt: ''
+summary: ''
+hidden: false
+---
