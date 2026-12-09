@@ -1,6 +1,10 @@
-- date: '2026.12'
+- date: "2026.12"
   body: Received my Ph.D. from HIT Shenzhen.
-- date: '2026.06'
+- date: "2026.06"
   body: One paper at IEEE VTC Spring 2026.
-- date: '2026'
-  body: One paper published in [IEEE TWC](https://ieeexplore.ieee.org/document/11235610).
+- date: "2026"
+  body: >-
+    One paper published in [IEEE
+    TWC](https://ieeexplore.ieee.org/document/11235610).
+- date: "2026.12"
+  body: 🎉🎉测试内容
