@@ -67,9 +67,9 @@
         <div class="filters" role="group" aria-label="Research topic">
           <button type="button" data-filter="all" aria-pressed="true" aria-controls="publication-results">All</button>
           {% for topic in site.data.topics %}{% assign topic_papers = papers | where: 'topic', topic.id %}{% if topic_papers.size > 0 %}
-          <button type="button" data-filter="{{ topic.id | escape }}" aria-pressed="false" aria-controls="publication-results">{{ topic.short_label | escape }}</button>
+          <button type="button" data-filter="{{ topic.id | escape }}" aria-pressed="false" aria-controls="publication-results">{{ topic.label | escape }}</button>
           {% endif %}{% endfor %}
-          {% if other_papers != '' %}<button type="button" data-filter="other" aria-pressed="false" aria-controls="publication-results">Other</button>{% endif %}
+          {% if other_papers != '' %}<button type="button" data-filter="other" aria-pressed="false" aria-controls="publication-results">Other Publications</button>{% endif %}
         </div>
         <label class="search"><span class="sr-only">Search publications</span><input type="search" id="publication-search" placeholder="Search publications" autocomplete="off"></label>
       </div>
