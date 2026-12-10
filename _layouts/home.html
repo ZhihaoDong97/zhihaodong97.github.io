@@ -58,7 +58,7 @@
     {% endif %}
     <section id="publications" aria-labelledby="publications-heading">
       <h2 id="publications-heading">Publications</h2>
-      <p class="publication-note">Selected first-author publications and a book chapter. See <a href="{{ site.data.profile.scholar | escape }}" target="_blank" rel="noopener noreferrer">Google Scholar</a> for the full list.</p>
+      <p class="publication-note">Selected publications. See <a href="{{ site.data.profile.scholar | escape }}" target="_blank" rel="noopener noreferrer">Google Scholar</a> for the full list.</p>
       {% assign papers = site.papers | where_exp: 'paper', 'paper.hidden != true' | sort: 'year' | reverse %}
       {% assign topic_ids = site.data.topics | map: 'id' %}
       {% capture other_papers %}{% for paper in papers %}{% unless topic_ids contains paper.topic %}{% include publication.html paper=paper topic='other' %}{% endunless %}{% endfor %}{% endcapture %}
