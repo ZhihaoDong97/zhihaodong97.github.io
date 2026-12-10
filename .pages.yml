@@ -136,11 +136,21 @@ content:
     options:
       values:
       - value: journal
-        label: 期刊论文
+        label: Journal
       - value: conference
-        label: 会议论文
+        label: Conference
       - value: book
-        label: 书籍章节
+        label: Book Chapter
+  - name: magazine
+    label: Magazine
+    type: boolean
+    default: false
+    description: 仅在类型选择 Journal 时使用；勾选后显示 Journal 和 Magazine 两个标签。
+  - name: survey
+    label: Survey
+    type: boolean
+    default: false
+    description: 综述类文章勾选；增加 Survey 标签，例如 Journal + Survey。
   - name: venue
     label: 期刊 / 会议 / 书名
     type: string
@@ -149,16 +159,23 @@ content:
     label: 卷期、页码、时间等
     type: string
   - name: link
-    label: 论文链接
+    label: 官方出版链接
     type: string
+    description: 填写正式出版页面的完整网址，如 IEEE Xplore 或 DOI 链接；按钮统一显示 Publisher，可留空。
+  - name: arxiv
+    label: arXiv 链接（可选）
+    type: string
+    description: 建议填写 https://arxiv.org/abs/ 开头的论文摘要页完整网址；留空时不显示 arXiv 按钮。
   - name: pdf
     label: PDF 附件（可选）
     type: file
     options:
       media: documents
+    description: 可上传或选择公开 PDF 附件；留空时不显示 PDF 按钮。
   - name: code
     label: 代码链接（可选）
     type: string
+    description: 填写代码仓库的完整网址；留空时不显示 Code 按钮。
   - name: hidden
     label: 暂不公开展示
     type: boolean

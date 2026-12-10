@@ -76,10 +76,10 @@
       <p class="sr-only" id="publication-count" role="status" aria-live="polite"></p>
       <div id="publication-results">
       {% for topic in site.data.topics %}{% assign topic_papers = papers | where: 'topic', topic.id %}{% if topic_papers.size > 0 %}
-      <div class="publication-topic" data-label="{{ topic.label | escape }}"><h3 class="topic-heading">{{ topic.label | escape }}</h3><ol class="publication-list">
+      <div class="publication-topic" data-label="{{ topic.label | escape }}"><h3 class="topic-heading">{{ topic.label | escape }}</h3><ul class="publication-list" role="list">
         {% for paper in topic_papers %}{% include publication.html paper=paper topic=topic.id %}{% endfor %}
-      </ol></div>{% endif %}{% endfor %}
-      {% if other_papers != '' %}<div class="publication-topic" data-label="Other Publications"><h3 class="topic-heading">Other Publications</h3><ol class="publication-list">{{ other_papers }}</ol></div>{% endif %}
+      </ul></div>{% endif %}{% endfor %}
+      {% if other_papers != '' %}<div class="publication-topic" data-label="Other Publications"><h3 class="topic-heading">Other Publications</h3><ul class="publication-list" role="list">{{ other_papers }}</ul></div>{% endif %}
       </div>
       <p id="no-results" hidden>No matching publications.</p>
     </section>

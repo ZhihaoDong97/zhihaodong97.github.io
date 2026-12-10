@@ -6,20 +6,51 @@
 
 1. 点击 **论文与著作 → 新增论文**。
 2. 填写标题、作者、研究主题、年份、论文类型和期刊 / 会议名称。
-3. 补充卷期、页码、论文链接；有公开 PDF 或代码时，再填写对应项。
-4. 保存。论文会自动进入 Publications 中对应的主题分组，组内按年份倒序排列。
+3. 杂志文章选择 Journal 并勾选 Magazine；综述类文章可在其发表类型下勾选 Survey。
+4. 补充卷期、页码及官方出版链接；有 arXiv 页面、公开 PDF 或代码时，再填写对应项。四类链接均可留空。
+5. 保存。论文会自动进入 Publications 中对应的主题分组，组内按年份倒序排列。
+
+论文表单保留原有 11 项，并新增 `magazine`、`survey`、`arxiv` 三项，共 14 项：
+
+| 字段 | 用途 |
+| --- | --- |
+| `title` | 论文标题，必填 |
+| `authors` | 作者列表，必填 |
+| `topic` | 主要研究主题，必填 |
+| `year` | 年份，必填，用于主题组内排序 |
+| `type` | Journal、Conference 或 Book Chapter，必填 |
+| `magazine` | 新增布尔项，默认为不勾选，仅用于 Journal 的 Magazine 附加标签 |
+| `survey` | 新增布尔项，默认为不勾选，为综述类文章增加 Survey 附加标签 |
+| `venue` | 期刊、会议或书名，必填 |
+| `details` | 卷期、页码、日期等展示文字，可留空 |
+| `link` | 官方出版链接，对应 Publisher 按钮，可留空 |
+| `arxiv` | 新增 arXiv 链接，对应 arXiv 按钮，可留空 |
+| `pdf` | 公开 PDF 附件或链接，对应 PDF 按钮，可留空 |
+| `code` | 代码仓库链接，对应 Code 按钮，可留空 |
+| `hidden` | 暂不在网页中展示，默认为不勾选 |
+
+`type` 的存储值仍为 `journal`、`conference`、`book`。Magazine 仅用于 Journal：杂志文章选择 Journal 并勾选 Magazine，显示 **Journal + Magazine**。Survey 表示文章性质，可附加于任何有效发表类型，例如 **Journal + Survey** 或 **Conference + Survey**；综述类书籍章节也可在 Book Chapter 类型下勾选 Survey。
+
+`year` 决定组内的年份倒序排列；`details` 中的年份属于手动填写的展示文字。修改发表年份时，要同时核对这两处并保持一致，系统不会自动改写 `details`。
+
+官方出版链接填写正式出版页面的完整网址，如 IEEE Xplore 或 DOI 链接，按钮统一使用 **Publisher**。arXiv 建议填写 `https://arxiv.org/abs/...` 形式的摘要页网址。填写了哪些链接，就显示对应的 **Publisher / arXiv / PDF / Code** 按钮；留空的按钮不显示。
+
+点击论文标题时，依次使用 **Publisher → arXiv → PDF** 中第一个非空链接。三者都为空时，标题显示为普通文字；Code 仍通过独立按钮访问。
+
+PDF 附件可在后台上传或选择；若要使用外部 PDF 网址，可直接在对应论文 Markdown 文件的 `pdf` 字段中填写完整链接。
 
 每篇论文选择一个主要研究主题：
 
-| 研究主题 | 对应内容 |
+| 研究主题 `label` | 对应 `id` |
 | --- | --- |
-| Wireless Federated Learning | 去蜂窝、中继协作、分层无线联邦学习，以及元宇宙联邦学习书章节 |
-| Task-Oriented Communications | 任务导向通信相关论文 |
-| Vehicular Communications | 车联网、车辆编队、超可靠低时延通信及资源调度相关论文 |
+| Federated Learning | `federated-learning` |
+| Semantic & Token Communications | `semantic-token` |
+| C-V2X | `c-v2x` |
+| Industrial Metaverse | `industrial-metaverse` |
 
 主页中的主题筛选用于只查看某一类研究，搜索可进一步缩小结果范围。论文的期刊、会议或书籍章节类型仍作为独立信息保存。
 
-如需增加新的研究主题，需要同时更新 `_data/topics.yml` 和 `.pages.yml` 中的主题选项。
+主题名称和显示顺序由 `_data/topics.yml` 中的 `label` 与条目顺序控制，论文的 `topic` 应填写对应的 `id`。有公开展示论文的主题才会显示主题标题和筛选按钮。如需增加研究主题，需要同时更新 `_data/topics.yml` 和 `.pages.yml` 中的主题选项，并保持两处的 ID 与名称对应。
 
 Selected Research 区域已移除。旧论文中的 `featured`、`featured_order`、`image`、`image_alt`、`summary`、`venue_short` 等原字段仍保留，后台无需填写这些项；当前配置会在保存时保留未显示在表单中的字段。
 

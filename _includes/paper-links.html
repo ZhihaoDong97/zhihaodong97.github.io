@@ -1,4 +1,17 @@
-{% if include.paper.link and include.paper.link != '' %}<a href="{{ include.paper.link | escape }}" target="_blank" rel="noopener noreferrer">[Paper]</a>{% endif %}
-{% if include.paper.pdf and include.paper.pdf != '' %}<a href="{{ include.paper.pdf | relative_url | escape }}" target="_blank" rel="noopener noreferrer">[PDF]</a>{% endif %}
-{% if include.paper.code and include.paper.code != '' %}<a href="{{ include.paper.code | escape }}" target="_blank" rel="noopener noreferrer">[Code]</a>{% endif %}
+{%- assign resource_publisher = include.paper.link | default: '' | strip -%}
+{%- assign resource_arxiv = include.paper.arxiv | default: '' | strip -%}
+{%- assign resource_pdf = include.paper.pdf | default: '' | strip -%}
+{%- assign resource_code = include.paper.code | default: '' | strip -%}
+{%- if resource_publisher != '' -%}<a href="{{ resource_publisher | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Publisher page for {{ include.paper.title | escape }}">Publisher</a>{%- endif -%}
+{%- if resource_arxiv != '' -%}<a href="{{ resource_arxiv | escape }}" target="_blank" rel="noopener noreferrer" aria-label="arXiv page for {{ include.paper.title | escape }}">arXiv</a>{%- endif -%}
+{%- if resource_pdf != '' -%}
+  {%- assign resource_pdf_prefix = resource_pdf | slice: 0, 2 -%}
+  {%- if resource_pdf contains '://' or resource_pdf_prefix == '//' -%}
+    {%- assign resource_pdf_href = resource_pdf -%}
+  {%- else -%}
+    {%- assign resource_pdf_href = resource_pdf | relative_url -%}
+  {%- endif -%}
+  <a href="{{ resource_pdf_href | escape }}" target="_blank" rel="noopener noreferrer" aria-label="PDF of {{ include.paper.title | escape }}">PDF</a>
+{%- endif -%}
+{%- if resource_code != '' -%}<a href="{{ resource_code | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Code for {{ include.paper.title | escape }}">Code</a>{%- endif -%}
 

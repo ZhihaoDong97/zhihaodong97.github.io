@@ -1,6 +1,26 @@
+{%- assign pub_publisher = include.paper.link | default: '' | strip -%}
+{%- assign pub_arxiv = include.paper.arxiv | default: '' | strip -%}
+{%- assign pub_pdf = include.paper.pdf | default: '' | strip -%}
+{%- assign pub_title_href = pub_publisher -%}
+{%- if pub_title_href == '' -%}{%- assign pub_title_href = pub_arxiv -%}{%- endif -%}
+{%- if pub_title_href == '' and pub_pdf != '' -%}
+  {%- assign pub_pdf_prefix = pub_pdf | slice: 0, 2 -%}
+  {%- if pub_pdf contains '://' or pub_pdf_prefix == '//' -%}
+    {%- assign pub_title_href = pub_pdf -%}
+  {%- else -%}
+    {%- assign pub_title_href = pub_pdf | relative_url -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign pub_type_label = '' -%}
+{%- assign pub_is_journal = false -%}
+{%- case include.paper.type -%}
+  {%- when 'journal', 'magazine' -%}{%- assign pub_type_label = 'Journal' -%}{%- assign pub_is_journal = true -%}
+  {%- when 'conference' -%}{%- assign pub_type_label = 'Conference' -%}
+  {%- when 'book' -%}{%- assign pub_type_label = 'Book Chapter' -%}
+{%- endcase -%}
 <li class="publication" data-topic="{{ include.topic | escape }}" data-year="{{ include.paper.year }}">
-  <h4>{% if include.paper.link and include.paper.link != '' %}<a href="{{ include.paper.link | escape }}" target="_blank" rel="noopener noreferrer">{{ include.paper.title | escape }}</a>{% else %}{{ include.paper.title | escape }}{% endif %}</h4>
+  <h4>{% if pub_title_href != '' %}<a href="{{ pub_title_href | escape }}" target="_blank" rel="noopener noreferrer">{{ include.paper.title | escape }}</a>{% else %}{{ include.paper.title | escape }}{% endif %}</h4>
   <p class="authors">{{ include.paper.authors | escape | replace: 'Zhihao Dong', '<strong>Zhihao Dong</strong>' }}</p>
-  <p class="venue"><em>{{ include.paper.venue | escape }}</em>{% if include.paper.details and include.paper.details != '' %}, {{ include.paper.details | escape }}{% endif %}</p>
-  <p class="paper-links">{% include paper-links.html paper=include.paper %}</p>
+  <p class="venue">{% if pub_type_label != '' %}<span class="publication-tags" role="group" aria-label="Publication type"><span class="publication-tag">{{ pub_type_label }}</span>{% if pub_is_journal %}{% if include.paper.magazine == true or include.paper.type == 'magazine' %}<span class="publication-tag">Magazine</span>{% endif %}{% endif %}{% if include.paper.survey == true %}<span class="publication-tag">Survey</span>{% endif %}</span> {% endif %}<em>{{ include.paper.venue | escape }}</em>{% if include.paper.details and include.paper.details != '' %}, {{ include.paper.details | escape }}{% endif %}</p>
+  {% capture pub_links %}{% include paper-links.html paper=include.paper %}{% endcapture %}{% assign pub_links = pub_links | strip %}{% if pub_links != '' %}<p class="paper-links">{{ pub_links }}</p>{% endif %}
 </li>
