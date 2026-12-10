@@ -19,8 +19,10 @@ authors: >-
 topic: federated-learning
 year: 2026
 type: journal
+magazine: false
+survey: false
 venue: IEEE Transactions on Wireless Communications
-details: vol. 25, pp. 6970–6985, 2026.
+details: vol. 25, pp. 6970–6985, January 2026.
 link: https://ieeexplore.ieee.org/document/11235610
 pdf: ""
 code: ""
