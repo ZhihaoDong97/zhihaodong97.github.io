@@ -8,7 +8,7 @@ summary: ""
 title: >-
   Device Selection and AP Association for Scalable Cell-Free Federated Learning
   with Non-IID Data
-authors: Zhihao Dong, Xu Zhu, Jie Cao, Danny Huang, Ziming Guo, Vincent K. N. Lau
+authors: Zhihao Dong, Xu Zhu, Jie Cao, Danny Huang, Ziming Guo, and Vincent K. N. Lau
 topic: federated-learning
 year: 2026
 type: conference
