@@ -10,7 +10,7 @@ title: >-
   Block Length for 5G-V2X Platoons
 authors: >-
   Zhihao Dong, Xu Zhu, Yufei Jiang, Haiyong Zeng, Zhongxiang Wei, Fu-Chun Zheng,
-  Ka-Cheong Leung
+  and Ka-Cheong Leung
 topic: c-v2x
 year: 2022
 type: journal
