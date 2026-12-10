@@ -8,7 +8,7 @@ summary: ""
 title: >-
   Federated Learning for the Metaverse: Leveraging Artificial Intelligence for
   Enhanced Data Privacy and Efficiency
-authors: Zhihao Dong, Jie Cao, Xu Zhu, HaiYong Zeng, and Agbotiname Lucky Imoize
+authors: Zhihao Dong, Jie Cao, Xu Zhu, Haiyong Zeng, and Agbotiname Lucky Imoize
 topic: federated-learning
 year: 2024
 type: book
