@@ -1,9 +1,11 @@
-- id: wireless-fl
-  label: Wireless Federated Learning
-  short_label: Wireless FL
-- id: task-oriented
-  label: Task-Oriented Communications
-  short_label: Task-Oriented
-- id: vehicular
-  label: Vehicular Communications
-  short_label: Vehicular
+- id: federated-learning
+  label: "Federated Learning"
+
+- id: semantic-token
+  label: "Semantic & Token Communications"
+
+- id: c-v2x
+  label: "C-V2X"
+
+- id: industrial-metaverse
+  label: "Industrial Metaverse"
