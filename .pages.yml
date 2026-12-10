@@ -114,15 +114,17 @@ content:
     label: 研究主题
     type: select
     required: true
-    description: 每篇选择一个主要研究主题；网页按主题分组，组内按年份倒序排列。
+    description: 每篇选择一个主要研究主题。
     options:
       values:
-      - value: wireless-fl
-        label: Wireless Federated Learning
-      - value: task-oriented
-        label: Task-Oriented Communications
-      - value: vehicular
-        label: Vehicular Communications
+      - value: federated-learning
+        label: "Federated Learning"
+      - value: semantic-token
+        label: "Semantic & Token Communications"
+      - value: c-v2x
+        label: "C-V2X"
+      - value: industrial-metaverse
+        label: "Industrial Metaverse"
   - name: year
     label: 年份
     type: number
