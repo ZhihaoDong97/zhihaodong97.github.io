@@ -9,7 +9,7 @@ type: conference
 magazine: false
 survey: false
 venue: IEEE 102nd Vehicular Technology Conference (VTC2025-Fall)
-details: Chengdu, China, October 2025, pp. 1-6.
+details: October 2025
 link: https://ieeexplore.ieee.org/document/11310508
 hidden: false
 ---
