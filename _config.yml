@@ -9,6 +9,8 @@ highlighter: rouge
 collections:
   papers:
     output: false
+  patents:
+    output: false
 exclude:
   - README.md
   - CONTENT_GUIDE.md

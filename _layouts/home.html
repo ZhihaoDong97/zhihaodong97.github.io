@@ -16,6 +16,10 @@
   <script src="{{ '/assets/js/home.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </head>
 <body>
+{% assign visible_patents = site.patents | where_exp: 'patent', 'patent.hidden != true' %}
+{% assign granted_patents = visible_patents | where: 'status', 'granted' %}
+{% assign published_patents = visible_patents | where: 'status', 'published' %}
+{% assign patent_count = granted_patents.size | plus: published_patents.size %}
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="page">
   <aside class="sidebar" aria-label="Profile and navigation">
@@ -36,6 +40,7 @@
       <a href="#about" aria-current="location">About Me</a>
       {% if site.data.news.size > 0 %}<a href="#news">News</a>{% endif %}
       <a href="#publications">Publications</a>
+      {% if patent_count > 0 %}<a href="#patents">Patents</a>{% endif %}
       {% if site.data.education.size > 0 %}<a href="#education">Education</a>{% endif %}
       {% if site.data.research_experience.size > 0 %}<a href="#experience">Research Experience</a>{% endif %}
       <a href="#services">Academic Services</a>
@@ -93,6 +98,23 @@
       </div>
       <p id="no-results" hidden>No matching publications.</p>
     </section>
+    {% if patent_count > 0 %}
+    <section id="patents" aria-labelledby="patents-heading">
+      <h2 id="patents-heading">Patents</h2>
+      {% if granted_patents.size > 0 %}
+      <div class="patent-group" data-status="granted">
+        <h3 class="topic-heading">Granted Patents</h3>
+        <ul class="patent-list" role="list">{% include sorted-patents.html patents=granted_patents %}</ul>
+      </div>
+      {% endif %}
+      {% if published_patents.size > 0 %}
+      <div class="patent-group" data-status="published">
+        <h3 class="topic-heading">Published Applications</h3>
+        <ul class="patent-list" role="list">{% include sorted-patents.html patents=published_patents %}</ul>
+      </div>
+      {% endif %}
+    </section>
+    {% endif %}
     {% if site.data.education.size > 0 %}<section id="education" aria-labelledby="education-heading">
       <h2 id="education-heading">Education</h2>
       {% include experience-list.html items=site.data.education %}

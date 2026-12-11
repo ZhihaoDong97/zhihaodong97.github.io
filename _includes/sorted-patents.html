@@ -1,0 +1,18 @@
+{%- comment -%}Within one stage: descending year/month, then case-insensitive title. Unknown dates sort last.{%- endcomment -%}
+{%- assign patent_items = include.patents | sort_natural: 'title' -%}
+{%- assign patent_months = '' | split: ',' -%}
+{%- for patent_item in patent_items -%}
+  {%- capture patent_sort_date -%}{%- include patent-date.html patent=patent_item -%}{%- endcapture -%}
+  {%- assign patent_sort_month = patent_sort_date | strip | slice: 0, 7 -%}
+  {%- assign patent_months = patent_months | push: patent_sort_month -%}
+{%- endfor -%}
+{%- assign patent_months = patent_months | uniq | sort | reverse -%}
+{%- for patent_month in patent_months -%}
+  {%- for patent_item in patent_items -%}
+    {%- capture patent_sort_date -%}{%- include patent-date.html patent=patent_item -%}{%- endcapture -%}
+    {%- assign patent_sort_month = patent_sort_date | strip | slice: 0, 7 -%}
+    {%- if patent_sort_month == patent_month -%}
+      {%- include patent.html patent=patent_item -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}

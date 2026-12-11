@@ -1,0 +1,11 @@
+{%- comment -%}Use the stage's date, falling back to the filing date without inventing a publication or grant date.{%- endcomment -%}
+{%- assign patent_effective_date = '' -%}
+{%- if include.patent.status == 'granted' -%}
+  {%- assign patent_effective_date = include.patent.grant_date | default: '' | strip -%}
+{%- elsif include.patent.status == 'published' -%}
+  {%- assign patent_effective_date = include.patent.publication_date | default: '' | strip -%}
+{%- endif -%}
+{%- if patent_effective_date == '' -%}
+  {%- assign patent_effective_date = include.patent.filing_date | default: '' | strip -%}
+{%- endif -%}
+{{- patent_effective_date -}}

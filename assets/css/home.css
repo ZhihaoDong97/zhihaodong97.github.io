@@ -64,6 +64,14 @@ strong{font-weight:600;color:var(--ink)}
 .authors,.venue{font-size:14px;line-height:1.65;margin:0 0 3px}
 .publication-tags{display:inline-flex;align-items:center;flex-wrap:wrap;gap:5px;margin-right:5px;vertical-align:baseline}
 .publication-tag{display:inline-block;padding:1px 6px;border:1px solid #e0e4e8;border-radius:3px;background:#f4f5f6;color:#505a68;font-size:12px;font-weight:500;font-style:normal;line-height:1.5}
+.patent-list{list-style:none;padding:0;margin:0}
+.patent{list-style:none;padding:0 0 18px;margin:0;border-bottom:1px solid #e5e7eb;overflow-wrap:anywhere}
+.patent+.patent{margin-top:18px}
+.patent h4{font-size:16px;margin-bottom:5px}
+.patent h4 a{color:var(--link)}
+.patent-meta,.patent-title-zh,.patent-assignee{font-size:14px;line-height:1.65;margin:0 0 3px}
+.patent-title-zh,.patent-assignee{color:var(--muted)}
+.patent-number{font-variant-numeric:tabular-nums}
 .experience-list{list-style:none;padding:0;margin:0}
 .experience-list>li{display:grid;grid-template-columns:139px minmax(0,1fr);gap:15px;margin:0 0 22px}
 .period{font-size:14px;color:var(--muted);padding-top:2px;font-variant-numeric:tabular-nums}
@@ -78,5 +86,5 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border
 @media(max-width:760px){.page{display:block;padding:30px 22px}.sidebar{position:static;max-height:none;overflow:visible;margin-bottom:34px}.identity{display:flex;align-items:center;gap:22px}.portrait{width:128px;height:154px;flex-shrink:0;margin:0;object-position:center 25%}.identity-text{min-width:0}h1{font-size:27px}.name-cn{font-size:17px}.degree{margin-bottom:2px}.discipline,.affiliation{font-size:14px;margin-bottom:3px}.affiliation{margin-bottom:0}.profile-links{gap:8px}.profile-links a{width:44px;height:44px}.navigation{flex-direction:row;gap:7px 19px;flex-wrap:wrap}.navigation a{font-size:14px}h2{font-size:26px}section{margin-bottom:32px}}
 @media(max-width:520px){.page{padding:25px 20px}.identity{gap:17px}.portrait{width:104px;height:139px}.identity-text h1{font-size:25px}.name-cn{font-size:16px}.discipline{font-size:14px}.news-list li{grid-template-columns:65px minmax(0,1fr);gap:9px}.experience-list>li{display:block;margin-bottom:22px}.period{display:block;margin-bottom:4px}.filters{gap:12px}.search{width:100%}.search input{width:100%}.publication-controls{gap:12px}h2{font-size:25px}.navigation{gap:7px 15px}footer{font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{.page{display:block;padding:0;max-width:none}.sidebar{position:static;max-height:none;overflow:visible;margin-bottom:26px}.identity{display:flex;gap:20px}.portrait{width:100px;height:130px}.navigation,.publication-controls,#no-results{display:none!important}.news-scroll{height:auto;overflow:visible}.publication,.experience-list>li{break-inside:avoid}.publication[hidden]{display:list-item!important}.publication-topic[hidden]{display:block!important}.publication~.publication{margin-top:18px}footer{margin-top:20px}a{color:var(--ink)}}
+@media print{.page{display:block;padding:0;max-width:none}.sidebar{position:static;max-height:none;overflow:visible;margin-bottom:26px}.identity{display:flex;gap:20px}.portrait{width:100px;height:130px}.navigation,.publication-controls,#no-results{display:none!important}.news-scroll{height:auto;overflow:visible}.publication,.patent,.experience-list>li{break-inside:avoid}.publication[hidden]{display:list-item!important}.publication-topic[hidden]{display:block!important}.publication~.publication{margin-top:18px}footer{margin-top:20px}a{color:var(--ink)}}
 

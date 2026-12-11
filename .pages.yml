@@ -200,6 +200,128 @@ content:
     type: boolean
     default: false
     description: 只控制网页展示；公开 GitHub 仓库中的文件仍可见。
+- name: patents
+  label: 专利
+  type: collection
+  path: _patents
+  filename: '{primary}.md'
+  subfolders: false
+  create:
+    label: 新增专利
+  view:
+    primary: title
+    fields:
+    - title
+    - jurisdiction
+    - status
+    - grant_number
+    - application_number
+  fields:
+  - name: title
+    label: 英文标题
+    type: string
+    required: true
+  - name: title_zh
+    label: 中文标题（可选）
+    type: string
+    description: 保存原始中文标题；仅勾选“显示中文标题”后才在网页展示。
+  - name: inventors
+    label: 发明人
+    type: string
+    required: true
+    description: 按官方记录顺序填写英文全名，用逗号分隔；支持中英文混合，Zhihao Dong 和 董志浩 会自动加粗。不要按作者身份重排。
+  - name: jurisdiction
+    label: 国家 / 地区代码
+    type: string
+    required: true
+    default: CN
+    description: 使用官方代码，例如 CN、US、EP、WO；其他国家或地区可填写相应代码。
+  - name: patent_type
+    label: 专利类型
+    type: select
+    required: true
+    options:
+      values:
+      - value: invention
+        label: Invention
+      - value: utility_model
+        label: Utility Model
+      - value: design
+        label: Design
+  - name: status
+    label: 状态
+    type: select
+    required: true
+    description: 依据已确认的实际状态选择；授权后更新原条目，不要重复新增。
+    options:
+      values:
+      - value: granted
+        label: Granted
+      - value: published
+        label: Published
+  - name: application_number
+    label: 申请号
+    type: string
+    description: 按官方记录填写，例如 202410375973.7；未知时留空。
+  - name: publication_number
+    label: 申请公布号
+    type: string
+    description: 填写申请公布号（中国发明专利通常以 A 结尾）；未知时留空，不以申请号代替。
+  - name: grant_number
+    label: 授权公告号
+    type: string
+    description: 填写授权公告号（中国发明专利通常以 B 结尾）；与 ZL 开头的专利号分开保存。
+  - name: patent_number
+    label: 专利号（ZL）
+    type: string
+    description: 按证书填写 ZL 开头的专利号；未知时留空，不以授权公告号代替。
+  - name: filing_date
+    label: 申请日
+    type: string
+    description: 使用 YYYY-MM-DD、YYYY-MM 或 YYYY，仅填写已确认的精度；未知时留空。直接编辑 Markdown 时用引号包住日期。
+  - name: publication_date
+    label: 申请公布日
+    type: string
+    description: 使用 YYYY-MM-DD、YYYY-MM 或 YYYY；未知时留空，不以申请日代替。直接编辑 Markdown 时用引号包住日期。
+  - name: grant_date
+    label: 授权公告日
+    type: string
+    description: 使用 YYYY-MM-DD、YYYY-MM 或 YYYY；未知时留空，不以申请日或证书发文日代替。直接编辑 Markdown 时用引号包住日期。
+  - name: applicant
+    label: 申请人（可选）
+    type: string
+    description: 按申请记录填写；与授权后的专利权人分开保存。
+  - name: assignee
+    label: 专利权人（可选）
+    type: string
+    description: 按授权或权利转移记录填写；仅勾选“显示申请人／专利权人”后才在网页展示。
+  - name: official_url
+    label: 官方记录链接（可选）
+    type: string
+    description: 填写该专利官方记录的完整网址；留空时不显示 Official Record 链接。
+  - name: google_patents
+    label: Google Patents 链接（可选）
+    type: string
+    description: 填写该专利 Google Patents 页面的完整网址；留空时不显示对应链接。
+  - name: pdf
+    label: 公开 PDF 附件（可选）
+    type: file
+    options:
+      media: documents
+    description: 上传或选择适合公开的 PDF；留空时不显示 PDF 链接。
+  - name: show_chinese_title
+    label: 显示中文标题
+    type: boolean
+    default: false
+  - name: show_assignee
+    label: 显示申请人／专利权人
+    type: boolean
+    default: false
+  - name: hidden
+    label: 暂不公开展示
+    type: boolean
+    default: false
+    description: 只控制网页展示；公开 GitHub 仓库中的文件和附件仍可见。
 - name: education
   label: 教育背景
   type: file
