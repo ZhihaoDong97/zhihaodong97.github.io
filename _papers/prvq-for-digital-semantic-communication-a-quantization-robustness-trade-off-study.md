@@ -9,7 +9,7 @@ type: conference
 magazine: false
 survey: false
 venue: The 20th International Symposium on Wireless Communication Systems (ISWCS)
-details: Gold Coast, Australia, August 2026, pp. 1-6.
+details: August 2026
 link: https://ieeexplore.ieee.org/document/11714126
 hidden: false
 ---
