@@ -1,3 +1,6 @@
+- id: surveys-tutorials
+  label: "Surveys & Tutorials"
+
 - id: federated-learning
   label: "Federated Learning"
 
@@ -9,6 +12,3 @@
 
 - id: industrial-metaverse
   label: "Industrial Metaverse"
-
-- id: surveys-tutorials
-  label: "Surveys & Tutorials"
