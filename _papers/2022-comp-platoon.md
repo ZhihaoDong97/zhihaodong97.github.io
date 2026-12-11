@@ -12,8 +12,10 @@ authors: Zhihao Dong, Xu Zhu, and Yufei Jiang
 topic: c-v2x
 year: 2022
 type: conference
+magazine: false
+survey: false
 venue: IEEE International Conference on Communications (ICC)
-details: Seoul, South Korea, May 2022, pp. 2010–2015.
+details: May 2022
 link: https://ieeexplore.ieee.org/document/9838291
 pdf: ""
 code: ""
