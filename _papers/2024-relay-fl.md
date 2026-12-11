@@ -15,8 +15,10 @@ authors: Zhihao Dong, Xu Zhu, Jie Cao, Yufei Jiang, and Vincent K. N. Lau
 topic: federated-learning
 year: 2024
 type: conference
+magazine: false
+survey: false
 venue: IEEE 99th Vehicular Technology Conference (VTC2024-Spring)
-details: Singapore, June 2024, pp. 1–5.
+details: June 2024
 link: https://ieeexplore.ieee.org/document/10683206
 pdf: ""
 code: ""
