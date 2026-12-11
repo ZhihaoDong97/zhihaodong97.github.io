@@ -13,7 +13,6 @@ collections:
     output: false
 exclude:
   - README.md
-  - CONTENT_GUIDE.md
   - Gemfile
   - Gemfile.lock
   - vendor
