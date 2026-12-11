@@ -76,12 +76,22 @@
   function updateNav() {
     let current = requestedSection || sections[0];
     if (!requestedSection) {
-      sections.forEach(item => {
-        if (item.section.getBoundingClientRect().top <= 150) current = item;
-      });
       const root = document.documentElement;
-      const maxScroll = root.scrollHeight - root.clientHeight;
-      if (maxScroll > 0 && window.scrollY >= maxScroll - 2) {
+      const maxScroll = Math.max(0, root.scrollHeight - root.clientHeight);
+      let activationLine = 150;
+      if (maxScroll > 0 && root.clientHeight > 0 && sections.length > 0) {
+        // Near the end, move the reading line down so short final sections
+        // each have a reachable scroll range, in both scrolling directions.
+        const lastTopAtBottom = sections[sections.length - 1].section.getBoundingClientRect().top
+          + window.scrollY - maxScroll;
+        const tailSpan = Math.min(maxScroll, root.clientHeight);
+        const progress = Math.min(1, Math.max(0, (window.scrollY - (maxScroll - tailSpan)) / tailSpan));
+        activationLine += Math.max(0, lastTopAtBottom - activationLine) * progress;
+      }
+      sections.forEach(item => {
+        if (item.section.getBoundingClientRect().top <= activationLine) current = item;
+      });
+      if (maxScroll > 0 && window.scrollY > 0 && window.scrollY >= maxScroll - 2) {
         current = sections[sections.length - 1];
       }
     }
