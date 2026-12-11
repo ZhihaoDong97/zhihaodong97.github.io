@@ -5,6 +5,9 @@ title: >-
 authors: Wenjun Hou, Xu Zhu, Zhongxiang Wei, Zhihao Dong, Jie Cao, and Yufei Jiang
 topic: industrial-metaverse
 year: 2026
+month: 1
+first_author: false
+corresponding_author: false
 type: journal
 magazine: false
 survey: false

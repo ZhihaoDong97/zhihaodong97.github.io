@@ -11,6 +11,9 @@ title: >-
 authors: Zhihao Dong, Xu Zhu, and Yufei Jiang
 topic: c-v2x
 year: 2022
+month: 5
+first_author: true
+corresponding_author: false
 type: conference
 magazine: false
 survey: false

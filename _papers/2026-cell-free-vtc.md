@@ -11,6 +11,9 @@ title: >-
 authors: Zhihao Dong, Xu Zhu, Jie Cao, Danny Huang, Ziming Guo, and Vincent K. N. Lau
 topic: federated-learning
 year: 2026
+month: 6
+first_author: true
+corresponding_author: false
 type: conference
 magazine: false
 survey: false

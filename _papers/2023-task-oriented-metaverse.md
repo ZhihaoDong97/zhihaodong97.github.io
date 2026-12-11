@@ -11,6 +11,9 @@ title: >-
 authors: Zhihao Dong, Xu Zhu, Jie Cao, Yufei Jiang, and Vincent K. N. Lau
 topic: industrial-metaverse
 year: 2023
+month: 12
+first_author: true
+corresponding_author: false
 type: journal
 magazine: true
 survey: false

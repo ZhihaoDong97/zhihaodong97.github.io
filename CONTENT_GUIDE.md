@@ -5,33 +5,47 @@
 ## 添加一篇论文
 
 1. 点击 **论文与著作 → 新增论文**。
-2. 填写标题、作者、研究主题、年份、论文类型和期刊 / 会议名称。
-3. 杂志文章选择 Journal 并勾选 Magazine；综述类文章可在其发表类型下勾选 Survey。
+2. 填写标题、作者、研究主题、年份、论文类型和期刊 / 会议名称。月份明确时填写 1–12 的整数，不明确时留空。
+3. 本人为第一作者（含共同一作）或通讯作者（含共同通讯）时，勾选对应选项。杂志文章选择 Journal 并勾选 Magazine；综述类文章可在其发表类型下勾选 Survey。
 4. 补充卷期、页码及官方出版链接；有 arXiv 页面、公开 PDF 或代码时，再填写对应项。四类链接均可留空。
-5. 保存。论文会自动进入 Publications 中对应的主题分组，组内按年份倒序排列。
+5. 保存。论文会自动进入 Publications 的统一列表，按下文的类型、作者身份和发表时间规则排序；主题按钮用于筛选。
 
-论文表单保留原有 11 项，并新增 `magazine`、`survey`、`arxiv` 三项，共 14 项：
+论文表单保留原有 14 项，并新增 `month`、`first_author`、`corresponding_author` 三项，共 17 项：
 
 | 字段 | 用途 |
 | --- | --- |
 | `title` | 论文标题，必填 |
 | `authors` | 作者列表，必填 |
 | `topic` | 主要研究主题，必填 |
-| `year` | 年份，必填，用于主题组内排序 |
+| `year` | 年份，必填，用于同一类型、同一作者身份优先级内的时间排序 |
+| `month` | 新增月份，可选，填写 1–12 的整数；未知时留空，不默认按 1 月处理 |
+| `first_author` | 新增布尔项，默认为不勾选；本人为第一作者或共同第一作者时勾选 |
+| `corresponding_author` | 新增布尔项，默认为不勾选；本人为通讯作者或共同通讯作者时勾选 |
 | `type` | Journal、Conference 或 Book Chapter，必填 |
-| `magazine` | 新增布尔项，默认为不勾选，仅用于 Journal 的 Magazine 附加标签 |
-| `survey` | 新增布尔项，默认为不勾选，为综述类文章增加 Survey 附加标签 |
+| `magazine` | 布尔项，默认为不勾选，仅用于 Journal 的 Magazine 附加标签 |
+| `survey` | 布尔项，默认为不勾选，为综述类文章增加 Survey 附加标签 |
 | `venue` | 期刊、会议或书名，必填 |
 | `details` | 卷期、页码、日期等展示文字，可留空 |
 | `link` | 官方出版链接，对应 Publisher 按钮，可留空 |
-| `arxiv` | 新增 arXiv 链接，对应 arXiv 按钮，可留空 |
+| `arxiv` | arXiv 链接，对应 arXiv 按钮，可留空 |
 | `pdf` | 公开 PDF 附件或链接，对应 PDF 按钮，可留空 |
 | `code` | 代码仓库链接，对应 Code 按钮，可留空 |
 | `hidden` | 暂不在网页中展示，默认为不勾选 |
 
 `type` 的存储值仍为 `journal`、`conference`、`book`。Magazine 仅用于 Journal：杂志文章选择 Journal 并勾选 Magazine，显示 **Journal + Magazine**。Survey 表示文章性质，可附加于任何有效发表类型，例如 **Journal + Survey** 或 **Conference + Survey**；综述类书籍章节也可在 Book Chapter 类型下勾选 Survey。
 
-`year` 决定组内的年份倒序排列；`details` 中的年份属于手动填写的展示文字。修改发表年份时，要同时核对这两处并保持一致，系统不会自动改写 `details`。
+Publications 的 **All** 将所有研究主题的论文合并为一份列表，依次按以下规则排序：
+
+1. 先按发表类型：**Book Chapter → Journal → Conference**。Magazine、Survey 是附加标签，不建立额外排序类别；Journal 下的 Magazine、Survey 与其他 Journal 一起排序。
+2. 同一类型内，勾选 `first_author` 或 `corresponding_author` 的论文优先于两者均未勾选的论文。两项属于同一优先级，同时勾选不会额外提前。
+3. 同一类型、同一作者身份优先级内，按 `year`、`month` 从新到旧排列。同年内，月份留空的论文排在该年所有已知月份之后。
+4. 以上条件相同时，按论文标题字母顺序排列，保持结果确定。
+
+选择单个研究主题时，只筛选这份统一列表，保留论文在 All 中的相对顺序；搜索结果也遵循同一顺序。
+
+`year`、`month` 用于排序；`details` 中的日期是手动填写的展示文字。修改发表时间时，请同时核对这三项并保持一致。系统不会从新填写或修改的 `details` 自动解析月份，也不会自动改写 `details`。例如展示日期为 `June 2026` 时填写 `year: 2026`、`month: 6`；只有年份或日期尚未明确时，月份留空。
+
+在审论文或预印本可使用已确认的预印本发布年份、月份参与排序；`details` 仍保留 `Under Review` 等真实状态，该排序日期不代表已录用或正式发表。
 
 官方出版链接填写正式出版页面的完整网址，如 IEEE Xplore 或 DOI 链接，按钮统一使用 **Publisher**。arXiv 建议填写 `https://arxiv.org/abs/...` 形式的摘要页网址。填写了哪些链接，就显示对应的 **Publisher / arXiv / PDF / Code** 按钮；留空的按钮不显示。
 
@@ -43,6 +57,7 @@ PDF 附件可在后台上传或选择；若要使用外部 PDF 网址，可直�
 
 | 研究主题 `label` | 对应 `id` |
 | --- | --- |
+| Surveys & Tutorials | `surveys-tutorials` |
 | Federated Learning | `federated-learning` |
 | Semantic & Token Communications | `semantic-token` |
 | C-V2X | `c-v2x` |
@@ -50,11 +65,11 @@ PDF 附件可在后台上传或选择；若要使用外部 PDF 网址，可直�
 
 主页中的主题筛选用于只查看某一类研究，搜索可进一步缩小结果范围。论文的期刊、会议或书籍章节类型仍作为独立信息保存。
 
-主题名称和显示顺序由 `_data/topics.yml` 中的 `label` 与条目顺序控制，论文的 `topic` 应填写对应的 `id`。有公开展示论文的主题才会显示主题标题和筛选按钮。如需增加研究主题，需要同时更新 `_data/topics.yml` 和 `.pages.yml` 中的主题选项，并保持两处的 ID 与名称对应。
+主题名称和筛选按钮顺序由 `_data/topics.yml` 中的 `label` 与条目顺序控制，论文的 `topic` 应填写对应的 `id`。有公开展示论文的主题才会显示筛选按钮；All 不再按主题分组；选中某个主题时，会在结果上方显示该主题标题。如需增加研究主题，需要同时更新 `_data/topics.yml` 和 `.pages.yml` 中的主题选项，并保持两处的 ID 与名称对应。
 
 Selected Research 区域已移除。旧论文中的 `featured`、`featured_order`、`image`、`image_alt`、`summary`、`venue_short` 等原字段仍保留，后台无需填写这些项；当前配置会在保存时保留未显示在表单中的字段。
 
-作者用英文全名填写。网页会自动加粗 `Zhihao Dong`。不要把在审论文写成已发表论文。
+作者用英文全名填写。网页会自动加粗 `Zhihao Dong`；第一作者、通讯作者选项只影响排序，不额外显示作者身份徽章。不要把在审论文写成已发表论文。
 
 **暂不公开展示** 只隐藏网页中的条目，文件仍然存在于公开仓库中。请勿将保密材料写入此仓库。
 
@@ -81,6 +96,8 @@ Selected Research 区域已移除。旧论文中的 `featured`、`featured_order
 旧 `_data/experience.yml` 已停用。它保留在项目中以方便覆盖上传，日常维护使用新的“教育背景”和“科研经历”栏目即可。
 
 ## 保存后还没看到变化
+
+如果通过上传更新包覆盖仓库，请保留原目录结构，将包内文件放到仓库根目录对应位置，不要再套一层文件夹。保留现有 `_papers`、`assets/images`、`assets/files` 中未被替换的文件与已上传附件，不要先清空目录；上传时也要包含 `.pages.yml` 等配置文件。
 
 1. 打开 GitHub 仓库的 **Actions**，检查最新的 **Build and deploy homepage** 是否成功。
 2. 等待部署完成，再刷新主页；必要时按 Ctrl + F5。

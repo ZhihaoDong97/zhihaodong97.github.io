@@ -11,6 +11,9 @@ title: >-
 authors: Zhihao Dong, Xu Zhu, Yufei Jiang, and Haiyong Zeng
 topic: c-v2x
 year: 2021
+month: 3
+first_author: true
+corresponding_author: false
 type: conference
 magazine: false
 survey: false

@@ -13,6 +13,9 @@ authors: >-
   and Ka-Cheong Leung
 topic: c-v2x
 year: 2022
+month: 11
+first_author: true
+corresponding_author: false
 type: journal
 magazine: false
 survey: false

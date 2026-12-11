@@ -12,8 +12,8 @@
   <meta property="og:url" content="{{ '/' | absolute_url }}">
   <meta property="og:image" content="{{ site.data.profile.portrait | absolute_url }}">
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
-  <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
-  <script src="{{ '/assets/js/home.js' | relative_url }}" defer></script>
+  <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <script src="{{ '/assets/js/home.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -59,27 +59,26 @@
     <section id="publications" aria-labelledby="publications-heading">
       <h2 id="publications-heading">Publications</h2>
       <p class="publication-note">Selected publications. See <a href="{{ site.data.profile.scholar | escape }}" target="_blank" rel="noopener noreferrer">Google Scholar</a> for the full list.</p>
-      {% assign papers = site.papers | where_exp: 'paper', 'paper.hidden != true' | sort: 'year' | reverse %}
+      {% assign papers = site.papers | where_exp: 'paper', 'paper.hidden != true' %}
       {% assign topic_ids = site.data.topics | map: 'id' %}
-      {% capture other_papers %}{% for paper in papers %}{% unless topic_ids contains paper.topic %}{% include publication.html paper=paper topic='other' %}{% endunless %}{% endfor %}{% endcapture %}
-      {% assign other_papers = other_papers | strip %}
+      {% assign has_other_papers = false %}
+      {% for paper in papers %}{% unless topic_ids contains paper.topic %}{% assign has_other_papers = true %}{% break %}{% endunless %}{% endfor %}
       <div class="publication-controls" hidden>
         <div class="filters" role="group" aria-label="Research topic">
           <button type="button" data-filter="all" aria-pressed="true" aria-controls="publication-results">All</button>
           {% for topic in site.data.topics %}{% assign topic_papers = papers | where: 'topic', topic.id %}{% if topic_papers.size > 0 %}
           <button type="button" data-filter="{{ topic.id | escape }}" aria-pressed="false" aria-controls="publication-results">{{ topic.label | escape }}</button>
           {% endif %}{% endfor %}
-          {% if other_papers != '' %}<button type="button" data-filter="other" aria-pressed="false" aria-controls="publication-results">Other Publications</button>{% endif %}
+          {% if has_other_papers %}<button type="button" data-filter="other" aria-pressed="false" aria-controls="publication-results">Other Publications</button>{% endif %}
         </div>
         <label class="search"><span class="sr-only">Search publications</span><input type="search" id="publication-search" placeholder="Search publications" autocomplete="off"></label>
       </div>
       <p class="sr-only" id="publication-count" role="status" aria-live="polite"></p>
       <div id="publication-results">
-      {% for topic in site.data.topics %}{% assign topic_papers = papers | where: 'topic', topic.id %}{% if topic_papers.size > 0 %}
-      <div class="publication-topic" data-label="{{ topic.label | escape }}"><h3 class="topic-heading">{{ topic.label | escape }}</h3><ul class="publication-list" role="list">
-        {% for paper in topic_papers %}{% include publication.html paper=paper topic=topic.id %}{% endfor %}
-      </ul></div>{% endif %}{% endfor %}
-      {% if other_papers != '' %}<div class="publication-topic" data-label="Other Publications"><h3 class="topic-heading">Other Publications</h3><ul class="publication-list" role="list">{{ other_papers }}</ul></div>{% endif %}
+        <h3 class="topic-heading" id="publication-topic-heading" hidden></h3>
+        <ul class="publication-list" role="list">
+          {% include sorted-publications.html papers=papers %}
+        </ul>
       </div>
       <p id="no-results" hidden>No matching publications.</p>
     </section>

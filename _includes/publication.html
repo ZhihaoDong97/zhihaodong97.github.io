@@ -18,7 +18,10 @@
   {%- when 'conference' -%}{%- assign pub_type_label = 'Conference' -%}
   {%- when 'book' -%}{%- assign pub_type_label = 'Book Chapter' -%}
 {%- endcase -%}
-<li class="publication" data-topic="{{ include.topic | escape }}" data-year="{{ include.paper.year }}">
+{%- assign pub_topic = site.data.topics | where: 'id', include.paper.topic | first -%}
+{%- assign pub_topic_id = pub_topic.id | default: 'other' -%}
+{%- assign pub_topic_label = pub_topic.label | default: 'Other Publications' -%}
+<li class="publication" data-topic="{{ pub_topic_id | escape }}" data-topic-label="{{ pub_topic_label | escape }}" data-year="{{ include.paper.year | escape }}" data-month="{{ include.paper.month | default: '' | escape }}">
   <h4>{% if pub_title_href != '' %}<a href="{{ pub_title_href | escape }}" target="_blank" rel="noopener noreferrer">{{ include.paper.title | escape }}</a>{% else %}{{ include.paper.title | escape }}{% endif %}</h4>
   <p class="authors">{{ include.paper.authors | escape | replace: 'Zhihao Dong', '<strong>Zhihao Dong</strong>' }}</p>
   <p class="venue">{% if pub_type_label != '' %}<span class="publication-tags" role="group" aria-label="Publication type"><span class="publication-tag">{{ pub_type_label }}</span>{% if pub_is_journal %}{% if include.paper.magazine == true or include.paper.type == 'magazine' %}<span class="publication-tag">Magazine</span>{% endif %}{% endif %}{% if include.paper.survey == true %}<span class="publication-tag">Survey</span>{% endif %}</span> {% endif %}<em>{{ include.paper.venue | escape }}</em>{% if include.paper.details and include.paper.details != '' %}, {{ include.paper.details | escape }}{% endif %}</p>

@@ -5,6 +5,9 @@ title: >-
 authors: Jingling Peng, Zhihao Dong, and Xu Zhu
 topic: industrial-metaverse
 year: 2025
+month: 10
+first_author: false
+corresponding_author: false
 type: conference
 magazine: false
 survey: false

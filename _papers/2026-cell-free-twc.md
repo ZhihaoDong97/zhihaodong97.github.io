@@ -18,6 +18,9 @@ authors: >-
   Lau
 topic: federated-learning
 year: 2026
+month: 1
+first_author: true
+corresponding_author: false
 type: journal
 magazine: false
 survey: false

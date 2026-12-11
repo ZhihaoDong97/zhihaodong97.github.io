@@ -131,6 +131,23 @@ content:
     label: 年份
     type: number
     required: true
+  - name: month
+    label: 月份（可选）
+    type: number
+    options:
+      min: 1
+      max: 12
+    description: 填写发表月份或预印本发布月份，使用 1–12 的整数；月份不明确时留空。同一类型和作者身份下，同年内月份越晚越靠前，留空排在该年已知月份之后。请与下方展示日期保持一致。
+  - name: first_author
+    label: 第一作者（含共同一作）
+    type: boolean
+    default: false
+    description: 本人为第一作者或共同第一作者时勾选；与通讯作者按同一优先级排序，同时勾选不会额外提前。
+  - name: corresponding_author
+    label: 通讯作者（含共同通讯）
+    type: boolean
+    default: false
+    description: 本人为通讯作者或共同通讯作者时勾选；与第一作者按同一优先级排序，同时勾选不会额外提前。
   - name: type
     label: 类型
     type: select

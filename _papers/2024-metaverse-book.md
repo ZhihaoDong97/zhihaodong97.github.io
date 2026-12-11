@@ -11,6 +11,9 @@ title: >-
 authors: Zhihao Dong, Jie Cao, Xu Zhu, Haiyong Zeng, and Agbotiname Lucky Imoize
 topic: federated-learning
 year: 2024
+month: 12
+first_author: true
+corresponding_author: false
 type: book
 magazine: false
 survey: false

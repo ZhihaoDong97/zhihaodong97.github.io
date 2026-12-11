@@ -5,6 +5,9 @@ title: >-
 authors: Yewei Long, Jie Cao, Xunyang Zhan, Zhihao Dong, Xu Zhu, and Xin Xie
 topic: semantic-token
 year: 2026
+month: 8
+first_author: false
+corresponding_author: false
 type: conference
 magazine: false
 survey: false

@@ -5,6 +5,9 @@ title: >-
 authors: Xunyang Zhan, Jie Cao, Xu Zhu, Yanfeng Zhang, Zhihao Dong, and Chuanzhi Fan
 topic: semantic-token
 year: 2025
+month: 5
+first_author: false
+corresponding_author: false
 type: conference
 magazine: false
 survey: false

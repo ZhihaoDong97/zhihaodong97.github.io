@@ -1,0 +1,36 @@
+{%- comment -%}
+  Render one ordered list at build time, including when JavaScript is disabled.
+  Priority: type, first/corresponding author, year, month, title.
+  Unknown types follow the three supported types; unknown months follow December–January.
+{%- endcomment -%}
+{%- assign sorted_source = include.papers | sort_natural: 'title' -%}
+{%- assign year_groups = sorted_source | group_by: 'year' | sort: 'name' | reverse -%}
+{%- assign type_order = 'book,journal,conference,other' | split: ',' -%}
+{%- assign role_order = 'lead,other' | split: ',' -%}
+{%- for sort_type in type_order -%}
+  {%- for sort_role in role_order -%}
+    {%- for year_group in year_groups -%}
+      {%- for sort_month in (0..12) reversed -%}
+        {%- for sorted_paper in year_group.items -%}
+          {%- assign paper_type = sorted_paper.type -%}
+          {%- case paper_type -%}
+            {%- when 'magazine' -%}{%- assign paper_type = 'journal' -%}
+            {%- when 'book', 'journal', 'conference' -%}
+            {%- else -%}{%- assign paper_type = 'other' -%}
+          {%- endcase -%}
+          {%- assign paper_role = 'other' -%}
+          {%- if sorted_paper.first_author == true or sorted_paper.corresponding_author == true -%}
+            {%- assign paper_role = 'lead' -%}
+          {%- endif -%}
+          {%- assign paper_month = sorted_paper.month | default: 0 | plus: 0 -%}
+          {%- assign month_text = sorted_paper.month | default: '' | append: '' | strip -%}
+          {%- assign month_non_digits = month_text | remove: '0' | remove: '1' | remove: '2' | remove: '3' | remove: '4' | remove: '5' | remove: '6' | remove: '7' | remove: '8' | remove: '9' -%}
+          {%- if paper_month < 1 or paper_month > 12 or month_non_digits != '' -%}{%- assign paper_month = 0 -%}{%- endif -%}
+          {%- if paper_type == sort_type and paper_role == sort_role and paper_month == sort_month -%}
+            {%- include publication.html paper=sorted_paper -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endfor -%}

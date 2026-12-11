@@ -11,6 +11,9 @@ title: >-
 authors: Zhihao Dong, Xu Zhu, Jie Cao, Yufei Jiang, Vincent K. N. Lau, and Sumei Sun
 topic: federated-learning
 year: 2023
+month: 5
+first_author: true
+corresponding_author: false
 type: conference
 magazine: false
 survey: false
