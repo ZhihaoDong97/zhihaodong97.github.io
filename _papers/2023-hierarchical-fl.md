@@ -15,7 +15,7 @@ type: conference
 magazine: false
 survey: false
 venue: IEEE International Conference on Communications (ICC)
-details: Rome, Italy, May 2023, pp. 1262–1267.
+details: May 2023
 link: https://ieeexplore.ieee.org/document/10279572
 pdf: ""
 code: ""
