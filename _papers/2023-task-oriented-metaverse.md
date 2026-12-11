@@ -15,7 +15,7 @@ type: journal
 magazine: true
 survey: false
 venue: IEEE Internet of Things Magazine
-details: vol. 6, no. 4, pp. 34–40, December 2023.
+details: December 2023
 link: https://ieeexplore.ieee.org/document/10364644
 pdf: ""
 code: ""
