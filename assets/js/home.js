@@ -1,7 +1,7 @@
 (() => {
   const controls = document.querySelector('.publication-controls');
   const papers = [...document.querySelectorAll('.publication')];
-  const topicHeading = document.querySelector('#publication-topic-heading');
+  const groups = [...document.querySelectorAll('.publication-topic')];
   const buttons = [...document.querySelectorAll('[data-filter]')];
   const search = document.querySelector('#publication-search');
   let selected = 'all';
@@ -15,11 +15,9 @@
       paper.hidden = !visible;
       if (visible) count++;
     });
-    if (topicHeading) {
-      const activeButton = buttons.find(button => button.dataset.filter === selected);
-      topicHeading.textContent = selected === 'all' ? '' : (activeButton?.textContent.trim() || '');
-      topicHeading.hidden = selected === 'all' || count === 0;
-    }
+    groups.forEach(group => {
+      group.hidden = !group.querySelector('.publication:not([hidden])');
+    });
     document.querySelector('#no-results').hidden = count > 0;
     document.querySelector('#publication-count').textContent = `${count} publication${count === 1 ? '' : 's'} shown`;
     requestAnimationFrame(updateNav);

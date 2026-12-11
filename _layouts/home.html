@@ -60,25 +60,36 @@
       <h2 id="publications-heading">Publications</h2>
       <p class="publication-note">Selected publications. See <a href="{{ site.data.profile.scholar | escape }}" target="_blank" rel="noopener noreferrer">Google Scholar</a> for the full list.</p>
       {% assign papers = site.papers | where_exp: 'paper', 'paper.hidden != true' %}
-      {% assign topic_ids = site.data.topics | map: 'id' %}
-      {% assign has_other_papers = false %}
-      {% for paper in papers %}{% unless topic_ids contains paper.topic %}{% assign has_other_papers = true %}{% break %}{% endunless %}{% endfor %}
+      {% assign other_papers = papers %}
+      {% for topic in site.data.topics %}{% assign other_papers = other_papers | where_exp: 'paper', 'paper.topic != topic.id' %}{% endfor %}
       <div class="publication-controls" hidden>
         <div class="filters" role="group" aria-label="Research topic">
           <button type="button" data-filter="all" aria-pressed="true" aria-controls="publication-results">All</button>
           {% for topic in site.data.topics %}{% assign topic_papers = papers | where: 'topic', topic.id %}{% if topic_papers.size > 0 %}
           <button type="button" data-filter="{{ topic.id | escape }}" aria-pressed="false" aria-controls="publication-results">{{ topic.label | escape }}</button>
           {% endif %}{% endfor %}
-          {% if has_other_papers %}<button type="button" data-filter="other" aria-pressed="false" aria-controls="publication-results">Other Publications</button>{% endif %}
+          {% if other_papers.size > 0 %}<button type="button" data-filter="other" aria-pressed="false" aria-controls="publication-results">Other Publications</button>{% endif %}
         </div>
         <label class="search"><span class="sr-only">Search publications</span><input type="search" id="publication-search" placeholder="Search publications" autocomplete="off"></label>
       </div>
       <p class="sr-only" id="publication-count" role="status" aria-live="polite"></p>
       <div id="publication-results">
-        <h3 class="topic-heading" id="publication-topic-heading" hidden></h3>
-        <ul class="publication-list" role="list">
-          {% include sorted-publications.html papers=papers %}
-        </ul>
+        {% for topic in site.data.topics %}{% assign topic_papers = papers | where: 'topic', topic.id %}{% if topic_papers.size > 0 %}
+        <div class="publication-topic" data-topic="{{ topic.id | escape }}">
+          <h3 class="topic-heading">{{ topic.label | escape }}</h3>
+          <ul class="publication-list" role="list">
+            {% include sorted-publications.html papers=topic_papers %}
+          </ul>
+        </div>
+        {% endif %}{% endfor %}
+        {% if other_papers.size > 0 %}
+        <div class="publication-topic" data-topic="other">
+          <h3 class="topic-heading">Other Publications</h3>
+          <ul class="publication-list" role="list">
+            {% include sorted-publications.html papers=other_papers %}
+          </ul>
+        </div>
+        {% endif %}
       </div>
       <p id="no-results" hidden>No matching publications.</p>
     </section>

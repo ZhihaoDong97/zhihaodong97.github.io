@@ -18,7 +18,10 @@
   {%- when 'conference' -%}{%- assign pub_type_label = 'Conference' -%}
   {%- when 'book' -%}{%- assign pub_type_label = 'Book Chapter' -%}
 {%- endcase -%}
-{%- assign pub_topic = site.data.topics | where: 'id', include.paper.topic | first -%}
+{%- assign pub_topic = nil -%}
+{%- if include.paper.topic and include.paper.topic != '' -%}
+  {%- assign pub_topic = site.data.topics | where: 'id', include.paper.topic | first -%}
+{%- endif -%}
 {%- assign pub_topic_id = pub_topic.id | default: 'other' -%}
 {%- assign pub_topic_label = pub_topic.label | default: 'Other Publications' -%}
 <li class="publication" data-topic="{{ pub_topic_id | escape }}" data-topic-label="{{ pub_topic_label | escape }}" data-year="{{ include.paper.year | escape }}" data-month="{{ include.paper.month | default: '' | escape }}">
