@@ -3,7 +3,7 @@ title: >-
   Channel Adaptive Digital Semantic Communications via Symbol Distortion
   Modeling
 authors: Xunyang Zhan, Jie Cao, Tianhao Guo, Zhihao Dong, and Xu Zhu
-topic: semantic-token
+topic: semantic-communications
 year: 2026
 month: 6
 first_author: false

@@ -3,7 +3,7 @@ title: >-
   Sparse Vector Coding Based Robust Semantic Communication for Dynamic
   Environment
 authors: Xunyang Zhan, Jie Cao, Xu Zhu, Yanfeng Zhang, Zhihao Dong, and Chuanzhi Fan
-topic: semantic-token
+topic: semantic-communications
 year: 2025
 month: 5
 first_author: false

@@ -3,7 +3,7 @@ title: >-
   PRVQ for Digital Semantic Communication: A Quantization-Robustness Trade-Off
   Study
 authors: Yewei Long, Jie Cao, Xunyang Zhan, Zhihao Dong, Xu Zhu, and Xin Xie
-topic: semantic-token
+topic: semantic-communications
 year: 2026
 month: 8
 first_author: false

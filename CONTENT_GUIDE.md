@@ -59,7 +59,7 @@ PDF 附件可在后台上传或选择；若要使用外部 PDF 网址，可直�
 | --- | --- |
 | Surveys & Tutorials | `surveys-tutorials` |
 | Federated Learning | `federated-learning` |
-| Semantic & Token Communications | `semantic-token` |
+| Semantic Communications | `semantic-communications` |
 | C-V2X | `c-v2x` |
 | Industrial Metaverse | `industrial-metaverse` |
 

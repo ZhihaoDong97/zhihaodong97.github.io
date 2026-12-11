@@ -30,6 +30,8 @@
       requestAnimationFrame(updateNav);
     }
     controls.hidden = false;
+    const searchControl = search.closest('.search');
+    if (searchControl) searchControl.hidden = false;
     buttons.forEach(button => button.addEventListener('click', () => {
       selected = button.dataset.filter;
       buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));

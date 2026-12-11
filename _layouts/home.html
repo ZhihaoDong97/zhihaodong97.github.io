@@ -63,7 +63,10 @@
     {% endif %}
     <section id="publications" aria-labelledby="publications-heading">
       <h2 id="publications-heading">Publications</h2>
-      <p class="publication-note">Selected publications. See <a href="{{ site.data.profile.scholar | escape }}" target="_blank" rel="noopener noreferrer">Google Scholar</a> for the full list.</p>
+      <div class="publication-toolbar">
+        <p class="publication-note">Selected publications. See <a href="{{ site.data.profile.scholar | escape }}" target="_blank" rel="noopener noreferrer">Google Scholar</a> for the full list.</p>
+        <label class="search" hidden><span class="sr-only">Search publications</span><input type="search" id="publication-search" placeholder="Search publications" autocomplete="off"></label>
+      </div>
       {% assign papers = site.papers | where_exp: 'paper', 'paper.hidden != true' %}
       {% assign other_papers = papers %}
       {% for topic in site.data.topics %}{% assign other_papers = other_papers | where_exp: 'paper', 'paper.topic != topic.id' %}{% endfor %}
@@ -75,7 +78,6 @@
           {% endif %}{% endfor %}
           {% if other_papers.size > 0 %}<button type="button" data-filter="other" aria-pressed="false" aria-controls="publication-results">Other Publications</button>{% endif %}
         </div>
-        <label class="search"><span class="sr-only">Search publications</span><input type="search" id="publication-search" placeholder="Search publications" autocomplete="off"></label>
       </div>
       <p class="sr-only" id="publication-count" role="status" aria-live="polite"></p>
       <div id="publication-results">

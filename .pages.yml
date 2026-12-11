@@ -125,8 +125,8 @@ content:
         label: "C-V2X"
       - value: industrial-metaverse
         label: "Industrial Metaverse"
-      - value: semantic-token
-        label: "Semantic & Token Communications"
+      - value: semantic-communications
+        label: "Semantic Communications"
   - name: year
     label: 年份
     type: number
