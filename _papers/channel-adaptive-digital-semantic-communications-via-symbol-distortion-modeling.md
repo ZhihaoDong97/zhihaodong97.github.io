@@ -9,7 +9,7 @@ type: conference
 magazine: false
 survey: false
 venue: IEEE 103rd Vehicular Technology Conference (VTC2026-Spring)
-details: Nice, France, June 2026, pp. 1-5.
+details: June 2026
 link: https://ieeexplore.ieee.org/document/11757434
 hidden: false
 ---
