@@ -15,7 +15,7 @@ type: conference
 magazine: false
 survey: false
 venue: IEEE Wireless Communications and Networking Conference (WCNC)
-details: Nanjing, China, March 2021, pp. 1–6.
+details: March 2021
 link: https://ieeexplore.ieee.org/document/9417291
 pdf: ""
 code: ""
