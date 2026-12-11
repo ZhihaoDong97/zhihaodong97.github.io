@@ -117,6 +117,8 @@ content:
     description: 每篇选择一个主要研究主题。
     options:
       values:
+      - value: surveys-tutorials
+        label: "Surveys & Tutorials"
       - value: federated-learning
         label: "Federated Learning"
       - value: semantic-token
@@ -125,8 +127,6 @@ content:
         label: "C-V2X"
       - value: industrial-metaverse
         label: "Industrial Metaverse"
-      - value: surveys-tutorials
-        label: "Surveys & Tutorials"
   - name: year
     label: 年份
     type: number
