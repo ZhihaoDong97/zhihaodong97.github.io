@@ -11,7 +11,7 @@ survey: false
 venue: >-
   IEEE International Workshop on Radio Frequency and Antenna Technologies
   (iWRF&AT)
-details: Shenzhen, China, May 2025, pp. 425-430.
+details: May 2025
 link: https://ieeexplore.ieee.org/document/11102825
 hidden: false
 ---
