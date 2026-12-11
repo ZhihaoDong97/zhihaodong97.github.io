@@ -1,33 +1,44 @@
 services: |-
-  ### Journal reviewer
+  ### Special Session Co-Chair
+
+  - IEEE RFAT 2025 and 2026 · Goal-Oriented Real-Time Communications toward 6G
+
+  ### Technical Program Committee Member
+
+  - IEEE ICC 2026 and 2027 · Wireless Communications
+  - IEEE WCNC 2027 · Emerging Technologies, Network Architectures, and Applications
+  - IEEE PIMRC 2025 · Mobile and Wireless Networks
+
+  ### Journal Reviewer
 
   - IEEE Transactions on Intelligent Transportation Systems
   - IEEE Network
-  - Scientific Reports
   - IEEE Internet of Things Magazine
   - IEEE Open Journal of the Communications Society
-
-  ### Technical program committee member
-
-  - IEEE ICC 2026 and 2027 — Wireless Communications
-  - IEEE WCNC 2027 — Track 4
-  - IEEE PIMRC 2025 — Mobile and Wireless Networks
-
-  ### Special session co-chair
-
-  “Goal-Oriented Real-Time Communications toward 6G”, IEEE RFAT 2025 and 2026.
-teaching: >-
-  Teaching assistant at Harbin Institute of Technology, Shenzhen.
-
-
-  - **Signals and Systems** — undergraduate course, five years.
-
-  - **Channel Modeling, Estimation, and Equalization** — master's course, two
-  years.
-
-  - **Channel Theory and Simulation** — doctoral course, two years.
-honors: |-
-  - **2022** — Outstanding Graduate, Harbin Institute of Technology
-  - **2021** — National Scholarship
-  - **2019** — Outstanding Graduate of Shandong Province
-  - **2019** — Outstanding Graduate, Shandong University
+  - Scientific Reports
+teaching:
+  role: Teaching Assistant
+  institution: Harbin Institute of Technology, Shenzhen
+  courses:
+    - period: "2020.03–2024.07"
+      title: Signals and Systems
+      level: Undergraduate course · 5 offerings
+    - period: "2022.03–2023.07"
+      title: Channel Modeling, Estimation, and Equalization
+      level: Master’s course · 2 offerings
+    - period: "2022.03–2023.07"
+      title: Channel Theory and Simulation
+      level: Doctoral course · 2 offerings
+honors:
+  - date: "2022.05"
+    title: Outstanding Graduate
+    issuer: Harbin Institute of Technology
+  - date: "2021.12"
+    title: National Scholarship
+    issuer: Ministry of Education, China
+  - date: "2019.04"
+    title: Outstanding Graduate
+    issuer: Shandong Province
+  - date: "2019.04"
+    title: Outstanding Graduate
+    issuer: Shandong University

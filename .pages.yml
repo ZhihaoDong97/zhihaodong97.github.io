@@ -368,10 +368,42 @@ content:
     type: rich-text
   - name: teaching
     label: 教学经历
-    type: rich-text
+    type: object
+    fields:
+    - name: role
+      label: 教学身份
+      type: string
+    - name: institution
+      label: 学校或机构
+      type: string
+    - name: courses
+      label: 课程
+      type: object
+      list: true
+      fields:
+      - name: period
+        label: 起止年月（如 2020.03–2024.07）
+        type: string
+      - name: title
+        label: 课程名称
+        type: string
+      - name: level
+        label: 课程层级（如 Undergraduate course）
+        type: string
   - name: honors
     label: 荣誉奖励
-    type: rich-text
+    type: object
+    list: true
+    fields:
+    - name: date
+      label: 获奖年月（如 2022.05）
+      type: string
+    - name: title
+      label: 奖项名称
+      type: string
+    - name: issuer
+      label: 授奖单位
+      type: string
 settings:
   content:
     merge: true

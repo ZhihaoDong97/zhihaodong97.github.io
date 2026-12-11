@@ -43,9 +43,9 @@
       {% if patent_count > 0 %}<a href="#patents">Patents</a>{% endif %}
       {% if site.data.education.size > 0 %}<a href="#education">Education</a>{% endif %}
       {% if site.data.research_experience.size > 0 %}<a href="#experience">Research Experience</a>{% endif %}
-      <a href="#services">Academic Services</a>
+      <a href="#services">Academic Service</a>
       <a href="#teaching">Teaching</a>
-      <a href="#honors">Honors &amp; Awards</a>
+      <a href="#honors">Honors and Awards</a>
     </nav>
   </aside>
   <main id="main">
@@ -137,9 +137,24 @@
       <h2 id="experience-heading">Research Experience</h2>
       {% include experience-list.html items=site.data.research_experience %}
     </section>{% endif %}
-    <section id="services" aria-labelledby="services-heading"><h2 id="services-heading">Academic Services</h2><div class="prose service-prose">{{ site.data.academic.services | markdownify }}</div></section>
-    <section id="teaching" aria-labelledby="teaching-heading"><h2 id="teaching-heading">Teaching</h2><div class="prose">{{ site.data.academic.teaching | markdownify }}</div></section>
-    <section id="honors" aria-labelledby="honors-heading"><h2 id="honors-heading">Honors &amp; Awards</h2><div class="prose">{{ site.data.academic.honors | markdownify }}</div></section>
+    <section id="services" aria-labelledby="services-heading"><h2 id="services-heading">Academic Service</h2><div class="prose service-prose">{{ site.data.academic.services | markdownify }}</div></section>
+    <section id="teaching" aria-labelledby="teaching-heading">
+      <h2 id="teaching-heading">Teaching</h2>
+      <p class="teaching-intro">{{ site.data.academic.teaching.role | escape }} · {{ site.data.academic.teaching.institution | escape }}</p>
+      <ul class="experience-list teaching-list" role="list">
+        {% for course in site.data.academic.teaching.courses %}
+        <li><span class="period">{{ course.period | escape }}</span><div><h3>{{ course.title | escape }}</h3><p>{{ course.level | escape }}</p></div></li>
+        {% endfor %}
+      </ul>
+    </section>
+    <section id="honors" aria-labelledby="honors-heading">
+      <h2 id="honors-heading">Honors and Awards</h2>
+      <ul class="honors-list" role="list">
+        {% for honor in site.data.academic.honors %}
+        <li><span class="honor-date">{{ honor.date | escape }}</span><div><span class="honor-title">{{ honor.title | escape }}</span>{% if honor.issuer and honor.issuer != '' %}, <span class="honor-issuer">{{ honor.issuer | escape }}</span>{% endif %}</div></li>
+        {% endfor %}
+      </ul>
+    </section>
     <footer><span>© {{ site.time | date: '%Y' }} {{ site.data.profile.name | escape }}</span><span>Updated {{ site.time | date: '%B %Y' }}</span></footer>
   </main>
 </div>
