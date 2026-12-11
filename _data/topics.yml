@@ -4,11 +4,11 @@
 - id: federated-learning
   label: "Federated Learning"
 
-- id: semantic-token
-  label: "Semantic & Token Communications"
-
 - id: c-v2x
   label: "C-V2X"
 
 - id: industrial-metaverse
   label: "Industrial Metaverse"
+  
+- id: semantic-token
+  label: "Semantic & Token Communications"
