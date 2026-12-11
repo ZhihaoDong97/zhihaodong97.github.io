@@ -50,10 +50,10 @@ strong{font-weight:600;color:var(--ink)}
 .service-prose li{padding-left:2px;margin:6px 0;line-height:1.65}
 .service-prose li::marker{font-size:.72em;color:#86868b}
 .teaching-intro{margin-bottom:20px}
-.honors-list{list-style:none;padding:0;margin:0}
+.honors-list{list-style:none;padding:0;margin:0;font-weight:600}
 .honors-list>li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;margin:0 0 12px;break-inside:avoid}
 .honors-list>li:last-child{margin-bottom:0}
-.honor-date{font-size:16px;font-weight:400;color:inherit;font-variant-numeric:tabular-nums;white-space:nowrap}
+.honor-date{font-size:16px;font-weight:inherit;color:inherit;font-variant-numeric:tabular-nums;white-space:nowrap}
 .honor-title{font-weight:600;color:var(--ink)}
 .news-scroll{height:180px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#b9b9bf transparent;padding-right:10px;overscroll-behavior-y:contain}
 .news-list{list-style:none;padding:0;margin:0}
