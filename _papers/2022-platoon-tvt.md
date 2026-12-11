@@ -17,7 +17,7 @@ type: journal
 magazine: false
 survey: false
 venue: IEEE Transactions on Vehicular Technology
-details: vol. 71, no. 11, pp. 11336–11350, November 2022.
+details: November 2022
 link: https://ieeexplore.ieee.org/document/9830052
 pdf: ""
 code: ""
