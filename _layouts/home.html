@@ -101,6 +101,16 @@
     {% if patent_count > 0 %}
     <section id="patents" aria-labelledby="patents-heading">
       <h2 id="patents-heading">Patents</h2>
+      <div class="patent-controls" hidden>
+        <div class="filters" role="group" aria-label="Patent status">
+          <button type="button" data-filter="all" aria-pressed="true" aria-controls="patent-results">All</button>
+          {% if granted_patents.size > 0 %}<button type="button" data-filter="granted" aria-pressed="false" aria-controls="patent-results">Granted Patents</button>{% endif %}
+          {% if published_patents.size > 0 %}<button type="button" data-filter="published" aria-pressed="false" aria-controls="patent-results">Published Applications</button>{% endif %}
+        </div>
+        <label class="search"><span class="sr-only">Search patents</span><input type="search" id="patent-search" placeholder="Search patents" autocomplete="off"></label>
+      </div>
+      <p class="sr-only" id="patent-count" role="status" aria-live="polite"></p>
+      <div id="patent-results">
       {% if granted_patents.size > 0 %}
       <div class="patent-group" data-status="granted">
         <h3 class="topic-heading">Granted Patents</h3>
@@ -113,6 +123,8 @@
         <ul class="patent-list" role="list">{% include sorted-patents.html patents=published_patents %}</ul>
       </div>
       {% endif %}
+      </div>
+      <p id="patent-no-results" hidden>No matching patents.</p>
     </section>
     {% endif %}
     {% if site.data.education.size > 0 %}<section id="education" aria-labelledby="education-heading">

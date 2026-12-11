@@ -20,20 +20,22 @@
 {%- assign pat_jurisdiction = include.patent.jurisdiction | default: '' | strip -%}
 {%- if pat_jurisdiction == 'CN' -%}{%- assign pat_jurisdiction = 'Chinese' -%}{%- endif -%}
 {%- if pat_jurisdiction == 'US' -%}{%- assign pat_jurisdiction = 'U.S.' -%}{%- endif -%}
-{%- if include.patent.status == 'published' and pat_type_label != '' -%}
-  {%- assign pat_type_label = pat_type_label | append: ' Application' -%}
-{%- endif -%}
 {%- assign pat_identifier = '' -%}
-{%- assign pat_identifier_label = '' -%}
+{%- assign pat_identifier_kind = '' -%}
 {%- if include.patent.status == 'granted' -%}
   {%- assign pat_identifier = include.patent.grant_number | default: '' | strip -%}
-  {%- if pat_identifier == '' -%}{%- assign pat_identifier = include.patent.patent_number | default: '' | strip -%}{%- endif -%}
+  {%- assign pat_identifier_kind = 'Grant publication number' -%}
+  {%- if pat_identifier == '' -%}
+    {%- assign pat_identifier = include.patent.patent_number | default: '' | strip -%}
+    {%- assign pat_identifier_kind = 'Patent number' -%}
+  {%- endif -%}
 {%- else -%}
   {%- assign pat_identifier = include.patent.publication_number | default: '' | strip -%}
+  {%- assign pat_identifier_kind = 'Application publication number' -%}
 {%- endif -%}
 {%- if pat_identifier == '' -%}
   {%- assign pat_identifier = include.patent.application_number | default: '' | strip -%}
-  {%- if pat_identifier != '' -%}{%- assign pat_identifier_label = 'Application No. ' -%}{%- endif -%}
+  {%- assign pat_identifier_kind = 'Application number' -%}
 {%- endif -%}
 {%- capture pat_date -%}{%- include patent-date.html patent=include.patent -%}{%- endcapture -%}
 {%- assign pat_date = pat_date | strip -%}
@@ -45,11 +47,11 @@
 {%- assign pat_publication_date = include.patent.publication_date | default: '' | strip -%}
 {%- if include.patent.status == 'granted' and pat_grant_date != '' -%}{%- assign pat_date_label = 'Granted' -%}
 {%- elsif include.patent.status == 'published' and pat_publication_date != '' -%}{%- assign pat_date_label = 'Published' -%}{%- endif -%}
-<li class="patent" data-status="{{ include.patent.status | escape }}">
+<li class="patent" data-status="{{ include.patent.status | escape }}" data-search="{{ include.patent.title_zh | escape }} {{ include.patent.application_number | escape }} {{ include.patent.publication_number | escape }} {{ include.patent.grant_number | escape }} {{ include.patent.patent_number | escape }}">
   <h4>{% if pat_title_href != '' %}<a href="{{ pat_title_href | escape }}" target="_blank" rel="noopener noreferrer">{{ include.patent.title | escape }}</a>{% else %}{{ include.patent.title | escape }}{% endif %}</h4>
   {% if include.patent.show_chinese_title == true and include.patent.title_zh and include.patent.title_zh != '' %}<p class="patent-title-zh" lang="zh-CN">{{ include.patent.title_zh | escape }}</p>{% endif %}
   <p class="authors">{{ include.patent.inventors | escape | replace: 'Zhihao Dong', '<strong>Zhihao Dong</strong>' | replace: '董志浩', '<strong>董志浩</strong>' }}</p>
-  <p class="patent-meta">{{ pat_jurisdiction | append: ' ' | append: pat_type_label | strip | escape }}{% if pat_identifier != '' %} · <span class="patent-number">{{ pat_identifier_label | escape }}{{ pat_identifier | escape }}</span>{% endif %}{% if pat_date != '' %} · {{ pat_date_label }} {% if pat_date.size >= 7 %}{{ pat_display_date | date: '%B %Y' }}{% else %}{{ pat_date | escape }}{% endif %}{% endif %}</p>
+  <p class="patent-meta">{{ pat_jurisdiction | append: ' ' | append: pat_type_label | strip | escape }}{% if pat_identifier != '' %} · <span class="patent-number" title="{{ pat_identifier_kind | escape }}">No. {{ pat_identifier | escape }}</span>{% endif %}{% if pat_date != '' %} · {{ pat_date_label }} {% if pat_date.size >= 7 %}{{ pat_display_date | date: '%B %Y' }}{% else %}{{ pat_date | escape }}{% endif %}{% endif %}</p>
   {% if include.patent.show_assignee == true %}{% if include.patent.status == 'granted' and include.patent.assignee and include.patent.assignee != '' %}<p class="patent-assignee">Assignee: {{ include.patent.assignee | escape }}</p>{% elsif include.patent.applicant and include.patent.applicant != '' %}<p class="patent-assignee">Applicant: {{ include.patent.applicant | escape }}</p>{% endif %}{% endif %}
   {% if pat_official != '' or pat_google != '' or pat_pdf_href != '' %}
   <p class="paper-links patent-links">

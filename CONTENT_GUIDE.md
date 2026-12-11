@@ -75,7 +75,7 @@ Selected Research 区域已移除。旧论文中的 `featured`、`featured_order
 
 ## 添加和更新专利
 
-专利在后台使用独立的 **专利** 栏目，每条记录保存在 `_patents/` 中。网页的 **Patents** 位于 Publications 之后，左侧导航也有对应入口；专利使用独立分组，不参与论文的研究主题筛选、作者身份排序或搜索。
+专利在后台使用独立的 **专利** 栏目，每条记录保存在 `_patents/` 中。网页的 **Patents** 位于 Publications 之后，左侧导航也有对应入口；专利使用独立的状态分组、筛选按钮和搜索框，与 Publications 的研究主题筛选和搜索互不影响。
 
 1. 点击 **专利 → 新增专利**，填写英文标题、发明人、国家 / 地区代码、专利类型和状态。
 2. 发明人按官方记录的顺序填写英文全名，用逗号分隔。也支持中文或中英文混合；网页会自动加粗 `Zhihao Dong` 和 `董志浩`，不会改变发明人顺序。
@@ -109,7 +109,11 @@ Selected Research 区域已移除。旧论文中的 `featured`、`featured_order
 
 三类日期均使用字符串，格式为 `YYYY-MM-DD`、`YYYY-MM` 或 `YYYY`。直接编辑 Markdown 的 YAML 时请写成带引号的形式，例如 `grant_date: "2026-02-13"`、`publication_date: "2024-03"`、`filing_date: "2024"`；未知时写 `""` 或留空。日期字段没有默认日期，不能用申请日冒充公布日或授权公告日，也不能用通知书的发文日补齐其他日期。
 
-Patents 先显示 **Granted Patents**，再显示 **Published Applications**，采用红色分组标题；没有可见记录的分组不显示；所有专利均隐藏时，整个 Patents 板块及其导航入口一并隐藏。每组按对应日期的年份、月份从新到旧排序，年月相同则按英文标题字母顺序排列。排序不区分发明人位置或作者身份。已授权记录优先使用 `grant_date`，已公布申请优先使用 `publication_date`；对应日期缺失时，仅回退到 `filing_date`，并明确标为 **Filed**。同年内未知月份排在已知月份之后，完全没有可用日期的记录排在组末。页面按已知精度显示年月或年份，不把未知月份当作 1 月。
+Patents 顶部提供 **All**、**Granted Patents**、**Published Applications** 筛选按钮和 **Search patents** 搜索框。All 先显示 Granted Patents，再显示 Published Applications，两组均保留红色标题；选择单一状态时保留对应红色标题及原有组内顺序。只有包含公开展示记录的状态才显示筛选按钮和分组。搜索支持英文或中文标题、发明人、号码以及网页显示的日期，不区分英文大小写；多个搜索词以空格分隔时须同时匹配。状态筛选和搜索可组合使用；没有匹配条目的分组及其标题自动隐藏，全部无匹配时显示 **No matching patents.**。清空搜索并选择 All 即可恢复完整列表；不会改变 Publications 的筛选或搜索状态。所有专利均设置为隐藏时，整个 Patents 板块及其导航入口一并隐藏。
+
+每组按对应日期的年份、月份从新到旧排序，年月相同则按英文标题字母顺序排列。排序不区分发明人位置或作者身份。已授权记录优先使用 `grant_date`，已公布申请优先使用 `publication_date`；对应日期缺失时，仅回退到 `filing_date`，并明确标为 **Filed**。同年内未知月份排在已知月份之后，完全没有可用日期的记录排在组末。页面按已知精度显示年月或年份，不把未知月份当作 1 月。
+
+专利信息行统一精简为 **Chinese Invention Patent · No. 号码 · 日期状态 月份 年份**。已授权记录优先显示 `grant_number`，缺失时依次使用 `patent_number`、`application_number`；已公布申请优先显示 `publication_number`，缺失时使用 `application_number`。号码前统一显示 **No.**，但后台各号码字段仍分别保存，不改变其含义。日期状态按记录和可用日期显示 **Granted**、**Published** 或 **Filed**；是否已授权由分组和日期状态说明，类型文字不再追加 Application。
 
 现有四项记录保留已确认的信息：
 
@@ -118,9 +122,9 @@ Patents 先显示 **Granted Patents**，再显示 **Published Applications**，�
 | `CN114554457B` | Granted | 授权公告日 `2024-09-06` |
 | `CN116090576B` | Granted | 授权公告日 `2025-07-22` |
 | `CN116418687B` | Granted | 授权公告日 `2026-02-13` |
-| 申请号 `202410375973.7` | Published | 申请日 `2024-03-29`；申请公布号、申请公布日尚未补齐 |
+| 申请号 `202410375973.7` | Published | 申请日 `2024-03-29`；申请公布日 `2024-07-30`；申请公布号尚未补齐 |
 
-第四项“终端协同中继辅助的多维资源联合优化方法、系统及存储介质”按本人确认的已公布状态归入 Published Applications。当前材料提供申请号和申请日，网页因此显示 **Application No. 202410375973.7** 和 **Filed March 2024**；这不是公布日期。取得正式公布信息后再补充 `publication_number` 和 `publication_date`，不要推测号码或日期。
+第四项“终端协同中继辅助的多维资源联合优化方法、系统及存储介质”归入 Published Applications。当前记录已补充 `publication_date: "2024-07-30"`，网页显示 **Chinese Invention Patent · No. 202410375973.7 · Published July 2024**。其中 `202410375973.7` 仍是申请号；确认申请公布号后，将其填入 `publication_number`，网页会自动优先展示该号码，不要覆盖原申请号。
 
 已公布申请获得授权时，**编辑原有条目**：将 `status` 从 `published` 改为 `granted`，填写已确认的 `grant_number`、`patent_number`、`grant_date` 和 `assignee`，并按需更新官方记录、Google Patents 或 PDF。保留原申请号、申请日、已确认的申请公布号和申请公布日。保存后该条目自动移入 Granted Patents，无需新增重复记录；尚未确认的授权字段继续留空。
 
