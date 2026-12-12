@@ -210,10 +210,9 @@ html:has(#selected-research #figure-dialog[open]) {
   cursor: grabbing;
 }
 :where(#selected-research) .figure-tools {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
+  justify-content: center;
   align-items: center;
-  gap: 12px;
   border-top: 1px solid var(--line);
   padding-top: 14px;
   font-size: 14px;
@@ -229,67 +228,30 @@ html:has(#selected-research #figure-dialog[open]) {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-:where(#selected-research) .figure-switch,
-:where(#selected-research) .figure-scale {
-  display: flex;
-  align-items: center;
-}
 :where(#selected-research) .figure-tools button {
+  width: 32px;
   height: 32px;
+  border-radius: 16px;
   color: var(--text);
   border: 0;
   background: none;
   display: grid;
   place-items: center;
 }
-:where(#selected-research) .figure-switch {
-  justify-self: start;
-  gap: 2px;
-  background: #efeff1;
-  border-radius: 10px;
-  padding: 3px;
-}
-:where(#selected-research) .figure-switch button {
-  border-radius: 7px;
-  padding: 2px 16px;
-  font-weight: 500;
-}
-:where(#selected-research) .figure-switch button[aria-pressed='true'] {
-  background: #fff;
-  box-shadow: 0 1px 4px #19273b20;
-  color: var(--ink);
-}
-:where(#selected-research) .figure-tools :is(button, a):hover:not(:disabled) {
+:where(#selected-research) .figure-tools button:hover:not(:disabled) {
   color: var(--link);
 }
-:where(#selected-research) .figure-scale button {
-  border-radius: 16px;
-  width: 32px;
-}
-:where(#selected-research) .figure-scale button[data-zoom='0'] {
+:where(#selected-research) .figure-tools button[data-zoom='0'] {
   font-size: 14px;
   width: 56px;
   font-variant-numeric: tabular-nums;
 }
-:where(#selected-research) .figure-scale button:not([data-zoom='0']) {
+:where(#selected-research) .figure-tools button:not([data-zoom='0']) {
   background: var(--surface);
 }
-:where(#selected-research) .figure-scale button:disabled {
+:where(#selected-research) .figure-tools button:disabled {
   color: #a1a1a6;
   cursor: default;
-}
-:where(#selected-research) .save-figure {
-  display: inline-flex;
-  gap: 6px;
-  align-items: center;
-  justify-self: end;
-  min-height: 34px;
-  font-weight: 500;
-  white-space: nowrap;
-}
-:where(#selected-research) .save-figure svg {
-  height: 19px;
-  width: 19px;
 }
 @container selected-research (max-width: 724px) {
   :where(#selected-research) .selected-entry {
@@ -332,12 +294,6 @@ html:has(#selected-research #figure-dialog[open]) {
   }
   :where(#selected-research) .figure-tools {
     padding: 10px 3px 0;
-    gap: 8px;
-    display: flex;
-    justify-content: space-between;
-  }
-  :where(#selected-research) .figure-switch button {
-    padding: 2px 11px;
   }
   :where(#selected-research) .enlarged {
     max-height: 55dvh;
@@ -347,20 +303,9 @@ html:has(#selected-research #figure-dialog[open]) {
   }
 }
 @media (max-width: 545px) {
-  :where(#selected-research) .figure-switch button {
-    font-size: 13px;
-    padding: 1px 10px;
-  }
-  :where(#selected-research) .figure-scale button[data-zoom='0'] {
+  :where(#selected-research) .figure-tools button[data-zoom='0'] {
     font-size: 13px;
     width: 47px;
-  }
-  :where(#selected-research) .save-figure span {
-    display: none;
-  }
-  :where(#selected-research) .save-figure {
-    width: 32px;
-    justify-content: center;
   }
   :where(#selected-research) .enlarged {
     aspect-ratio: 1.43;
@@ -368,22 +313,14 @@ html:has(#selected-research #figure-dialog[open]) {
 }
 @media (max-width: 370px) {
   :where(#selected-research) .figure-tools {
-    gap: 4px;
-    padding-left: 0;
-    padding-right: 0;
+    padding-inline: 0;
   }
-  :where(#selected-research) .figure-switch button {
-    padding: 1px 7px;
-  }
-  :where(#selected-research) .figure-scale button {
+  :where(#selected-research) .figure-tools button {
     width: 29px;
     height: 29px;
   }
-  :where(#selected-research) .figure-scale button[data-zoom='0'] {
+  :where(#selected-research) .figure-tools button[data-zoom='0'] {
     width: 39px;
-  }
-  :where(#selected-research) .save-figure {
-    width: 26px;
   }
 }
 @media (max-height: 510px) and (min-width: 546px) {

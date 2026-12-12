@@ -10,8 +10,6 @@
   if (!modal || !modal.showModal) return;
   const stage = modal.querySelector('.enlarged');
   const heading = modal.querySelector('#figure-title');
-  const download = modal.querySelector('.save-figure');
-  const versions = [...modal.querySelectorAll('.figure-switch button')];
   const [minus, fit, plus] = modal.querySelectorAll('[data-zoom]');
   const scales = [1, 1.5, 2, 3, 4];
   let trigger,
@@ -39,10 +37,7 @@
     stage.scrollLeft = level ? centerX * w - (fx - rect.left) : 0;
     stage.scrollTop = level ? (centerY * w) / aspect - (fy - rect.top) : 0;
   }
-  function chooseVersion(mode) {
-    const source = trigger.querySelector('img');
-    const original = mode === 'original' && Boolean(source.dataset.original);
-    modal.querySelector('.figure-switch').hidden = !source.dataset.original;
+  function showFigure(source) {
     const img = new Image();
     img.draggable = false;
     img.alt = source.alt;
@@ -58,29 +53,17 @@
       },
       { once: true }
     );
-    img.src = original ? source.dataset.original : source.src;
+    img.src = source.currentSrc || source.src;
     stage.replaceChildren(img);
-    download.href = img.src;
-    download.download = trigger.dataset.filename + (original ? '-original.png' : '.svg');
-    const label = original ? 'Download PNG' : 'Download SVG';
-    download.title = label;
-    download.setAttribute('aria-label', label);
-    download.querySelector('span').textContent = label;
-    versions.forEach((b) => b.setAttribute('aria-pressed', String(b.value === mode)));
   }
   feature.querySelectorAll('.selected-figure').forEach((button) => {
     button.addEventListener('click', () => {
       trigger = button;
       heading.textContent = button.closest('article').querySelector('h3').textContent;
       modal.showModal();
-      chooseVersion('web');
+      showFigure(button.querySelector('img'));
     });
   });
-  versions.forEach((btn) =>
-    btn.addEventListener('click', () => {
-      if (btn.getAttribute('aria-pressed') !== 'true') chooseVersion(btn.value);
-    })
-  );
   minus.addEventListener('click', () => sizeImage(level - 1));
   plus.addEventListener('click', () => sizeImage(level + 1));
   fit.addEventListener('click', () => sizeImage(0));
@@ -128,7 +111,6 @@
     figure = null;
     drag = null;
     stage.replaceChildren();
-    download.removeAttribute('href');
     trigger?.focus({ preventScroll: true });
   });
 })();

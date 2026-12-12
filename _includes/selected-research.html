@@ -21,8 +21,8 @@
       {%- capture sr_links -%}{% include paper-links.html paper=sr_paper %}{%- endcapture -%}
       {%- assign sr_links = sr_links | strip -%}
       <article class="selected-entry">
-        <button type="button" class="selected-figure" data-filename="{{ sr_item.filename | default: sr_key | escape }}" aria-haspopup="dialog" aria-label="Enlarge figure for {{ sr_paper.title | escape }}">
-          <img width="{{ sr_item.width | escape }}" height="{{ sr_item.height | escape }}" src="{{ sr_item.figure | relative_url | escape }}" alt="{{ sr_item.alt | escape }}"{% if sr_item.original and sr_item.original != '' %} data-original="{{ sr_item.original | relative_url | escape }}"{% endif %} draggable="false" loading="lazy">
+        <button type="button" class="selected-figure" aria-haspopup="dialog" aria-label="Enlarge figure for {{ sr_paper.title | escape }}">
+          <img width="{{ sr_item.width | escape }}" height="{{ sr_item.height | escape }}" src="{{ sr_item.figure | relative_url | escape }}" alt="{{ sr_item.alt | escape }}" draggable="false" loading="lazy">
           <span class="enlarge-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span>
         </button>
         <div class="selected-details">
@@ -51,17 +51,10 @@
       <button class="figure-close" type="button" aria-label="Close figure"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg></button>
     </div>
     <div class="enlarged" tabindex="0" aria-label="Figure"></div>
-    <div class="figure-tools">
-      <div class="figure-switch" role="group" aria-label="Figure version">
-        <button type="button" value="web" aria-pressed="true">Web</button>
-        <button type="button" value="original" aria-pressed="false">Original</button>
-      </div>
-      <div class="figure-scale" role="group" aria-label="Zoom">
-        <button type="button" aria-label="Zoom out" data-zoom="-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12"/></svg></button>
-        <button type="button" aria-label="Fit to window" data-zoom="0" title="Fit to window">Fit</button>
-        <button type="button" aria-label="Zoom in" data-zoom="1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M8 2v12"/></svg></button>
-      </div>
-      <a class="save-figure" download aria-label="Download SVG" title="Download SVG"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v3q0 1 1 1h12q1 0 1-1v-3"/></svg><span>Download SVG</span></a>
+    <div class="figure-tools" role="group" aria-label="Zoom">
+      <button type="button" aria-label="Zoom out" data-zoom="-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12"/></svg></button>
+      <button type="button" aria-label="Fit to window" data-zoom="0" title="Fit to window">Fit</button>
+      <button type="button" aria-label="Zoom in" data-zoom="1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M8 2v12"/></svg></button>
     </div>
   </dialog>
 </section>
