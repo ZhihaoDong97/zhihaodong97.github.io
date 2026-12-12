@@ -85,6 +85,44 @@ content:
     type: rich-text
     description: 每条用一句简短文字，尽量一行表达；避免长段落。
   list: true
+- name: selected_research
+  label: 精选研究引用次数
+  type: file
+  path: _data/selected_research.yml
+  list: true
+  fields:
+  - name: paper
+    label: 成果标识
+    type: string
+    readonly: true
+    required: true
+  - name: citations
+    label: 引用次数
+    type: number
+    description: 填写非负整数，如 128。留空时不显示，填 0 时显示 0 citations。
+    options:
+      min: 0
+  - name: figure
+    type: string
+    hidden: true
+  - name: original
+    type: string
+    hidden: true
+  - name: filename
+    type: string
+    hidden: true
+  - name: width
+    type: number
+    hidden: true
+  - name: height
+    type: number
+    hidden: true
+  - name: alt
+    type: text
+    hidden: true
+  - name: recognition
+    type: string
+    hidden: true
 - name: papers
   label: 论文与著作
   type: collection
