@@ -14,6 +14,12 @@
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <script src="{{ '/assets/js/home.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  {% capture sr_section %}{% include selected-research.html %}{% endcapture %}
+  {% assign sr_section = sr_section | strip %}
+  {% if sr_section != '' %}
+  <link rel="stylesheet" href="{{ '/assets/css/selected-research.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <script src="{{ '/assets/js/selected-research.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  {% endif %}
 </head>
 <body>
 {% assign visible_patents = site.patents | where_exp: 'patent', 'patent.hidden != true' %}
@@ -38,6 +44,7 @@
     <nav class="navigation" aria-label="Sections">
       <a href="#about" aria-current="location">About Me</a>
       {% if site.data.news.size > 0 %}<a href="#news">News</a>{% endif %}
+      {% if sr_section != '' %}<a href="#selected-research">Selected Research</a>{% endif %}
       <a href="#publications">Publications</a>
       {% if patent_count > 0 %}<a href="#patents">Patents</a>{% endif %}
       {% if site.data.education.size > 0 %}<a href="#education">Education</a>{% endif %}
@@ -60,6 +67,7 @@
       </div>
     </section>
     {% endif %}
+    {{ sr_section }}
     <section id="publications" aria-labelledby="publications-heading">
       <h2 id="publications-heading">Publications</h2>
       <div class="publication-toolbar">

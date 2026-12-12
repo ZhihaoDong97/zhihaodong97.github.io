@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 770" width="1200" height="770" fill="#20262b" role="img" aria-labelledby="title desc" stroke-linecap="butt" stroke-linejoin="miter" text-anchor="middle" font-family="Times New Roman, Liberation Serif, Times, serif">
+  <title id="title">Federated learning for the metaverse</title>
+  <desc id="desc">Clients A and B in the real world each map in real time to their own digital twins via wireless links. Privacy exclusivity between the clients applies in both worlds. The digital twins support the metaverse application. AI models support sensing and feedback, smart transmission, and data fusion, analysis and application.</desc>
+  <defs>
+    <g id="client">
+      <ellipse rx="94" ry="46" fill="currentColor" fill-opacity=".055" stroke="currentColor" stroke-width="2.5"/>
+    </g>
+    <g id="privacy" stroke="#313a40" stroke-width="2.6" fill="none">
+      <path d="M0 -61V-24M0 24V61"/><path d="M0 -65L-6 -48 0 -51 6 -48ZM0 65L-6 48 0 51 6 48Z" fill="#313a40" stroke="none"/>
+      <text y="9" stroke="none" fill="#20262b" font-size="28">Privacy exclusivity</text>
+    </g>
+    <g id="mapping" stroke="#424b54" fill="none" stroke-width="3.2">
+      <path d="M-160 0H160" stroke-dasharray="15 13"/><path d="M-149 -9L-165 0 -149 9M149 -9L165 0 149 9"/>
+    </g>
+    <g id="up" fill="#414b54"><path d="M0 20V-11" stroke="#414b54" stroke-width="3"/><path d="M0 -23L-7 -5 0 -8 7 -5Z"/></g>
+    <g id="brain" fill="none" stroke="currentColor" stroke-width="3">
+      <path d="M-3 -29C-6 -40 -23 -39 -24 -26Q-36 -24 -33 -12C-45 -7 -44 10 -34 14Q-35 26 -24 27C-23 40 -5 40 -3 28Z" fill="white"/>
+      <path d="M-23 -26Q-23 -17 -14 -16M-33 -12Q-21 -14 -23 -5M-4 -8Q-14 -10 -14 0Q-15 6 -23 6M-34 14Q-25 9 -22 18M-24 27Q-22 17 -13 19M-3 9Q-11 9 -11 14" stroke="currentColor" stroke-width="2.6"/>
+      <path d="M0 -25H11L16 -32H26M0 -13H19L28 -20H37M0 0H11L17 -6 24 5 30 0H38M0 14H21L28 19H37M0 25H11L16 32H25"/>
+      <g fill="white"><circle cx="26" cy="-32" r="4"/><circle cx="37" cy="-20" r="4"/><circle cx="38" cy="0" r="4"/><circle cx="37" cy="19" r="4"/><circle cx="26" cy="32" r="4"/></g>
+    </g>
+  </defs>
+  <rect width="100%" height="100%" fill="#fff"/>
+  <path d="M14 14h448v66H14Z" fill="#edf2f7"/><path d="M738 14h448v66H738Z" fill="#f7f2ec"/>
+  <g stroke="#454e57" stroke-width="2.3" fill="none">
+    <path d="M14 14H462V510H14ZM14 80H462M738 14H1186V510H738ZM738 80H1186"/>
+  </g>
+  <g font-size="36" font-weight="700">
+    <text x="238" y="59" fill="#214f78">Real world</text>
+    <text x="962" y="59" fill="#8c5026">Virtual world</text>
+  </g>
+  <g font-size="30" font-weight="400">
+    <text x="122" y="272">Generation of</text><text x="122" y="308">multimodal</text><text x="122" y="344">data</text>
+    <path d="M994 81V432M994 493V509" stroke="#626b70" stroke-width="2.2"/>
+    <text x="866" y="128" font-weight="400">Digital twin</text>
+    <text x="1090" y="120" font-size="29" font-weight="400">Metaverse</text><text x="1090" y="151" font-size="29" font-weight="400">application</text>
+  </g>
+  <g font-size="33" font-weight="400">
+    <use xlink:href="#client" x="334" y="187" color="#214f78"/><text x="334" y="197" fill="#214f78">Client A</text>
+    <use xlink:href="#client" x="334" y="411" color="#214f78"/><text x="334" y="421" fill="#214f78">Client B</text>
+    <use xlink:href="#client" x="866" y="187" color="#8c5026"/><text x="866" y="197" fill="#8c5026">Client A</text>
+    <use xlink:href="#client" x="866" y="411" color="#8c5026"/><text x="866" y="421" fill="#8c5026">Client B</text>
+  </g>
+  <use xlink:href="#privacy" x="334" y="299"/>
+  <use xlink:href="#privacy" x="866" y="299"/>
+  <g font-size="30" font-weight="400">
+    <use xlink:href="#mapping" x="600" y="187"/><use xlink:href="#mapping" x="600" y="411"/>
+    <text x="600" y="127">Real-time</text><text x="600" y="160">mapping</text>
+    <text x="600" y="456">Real-time</text><text x="600" y="489">mapping</text>
+    <path d="M534 353C476 350 479 278 519 270C525 226 576 225 596 246C630 220 681 243 682 275C734 287 723 353 673 353Z" fill="none" stroke="#7d878e" stroke-width="2.3"/>
+    <text x="600" y="291" font-weight="400" fill="#20262b">Wireless</text><text x="600" y="323" font-weight="400" fill="#20262b">links</text>
+  </g>
+  <use xlink:href="#brain" transform="translate(1090 211) scale(.77)" color="#252e34"/>
+  <g transform="translate(1090 302)" fill="none" stroke="#252e34" stroke-width="3.1">
+    <path d="M-38 29V-4H-27V29ZM-19 29V-16H-8V29ZM0 29V-8H11V29ZM19 29V-27H30V29Z" fill="#fafafa"/>
+    <circle cx="11" cy="-9" r="26" fill="#ffffff" fill-opacity=".46"/><path d="M30 10L45 25" stroke-width="3.1"/>
+  </g>
+  <g transform="translate(1090 394)" fill="none" stroke="#252e34" stroke-width="3.4">
+    <path d="M-33 25V14M-12 25V2M9 25V10M30 25V-6"/>
+    <path d="M-36 2L-13 -20 8 -5 35 -32M18 -32H35V-15" stroke="#252e34" stroke-width="3.1"/>
+  </g>
+  <text x="995" y="460" font-size="27" font-weight="400" fill="#744526">Support</text>
+  <path d="M919 481H1068" stroke="#94532d" stroke-width="3.2"/><path d="M1079 481L1059 473 1062 481 1059 489Z" fill="#94532d"/>
+  <g fill="white" stroke="#505960" stroke-width="2.2">
+    <rect x="14" y="540" width="421" height="94"/><rect x="459" y="540" width="282" height="94"/><rect x="765" y="540" width="421" height="94"/>
+  </g>
+  <g font-size="29" fill="#20262b" font-weight="400">
+    <text x="224" y="580">Sensing and processing;</text><text x="224" y="613">applying feedback data</text>
+    <text x="600" y="580">Smart</text><text x="600" y="613">transmission</text>
+    <text x="975" y="580">Data fusion, analysis, and</text><text x="975" y="613">application</text>
+  </g>
+  <use xlink:href="#up" x="224" y="664"/><use xlink:href="#up" x="600" y="664"/><use xlink:href="#up" x="975" y="664"/>
+  <rect x="14" y="690" width="1172" height="66" fill="#f1f3f5" stroke="#505960" stroke-width="2.2"/>
+  <text x="600" y="733" font-size="32" font-weight="400" fill="#20262b">Artificial intelligence model support</text>
+</svg>

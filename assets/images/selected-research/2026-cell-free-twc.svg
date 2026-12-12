@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 684" width="1200" height="684" role="img" aria-labelledby="title desc" font-family="Times New Roman, Liberation Serif, Times, serif" text-anchor="middle" stroke-linecap="butt" stroke-linejoin="miter" fill="#20262b">
+  <title id="title">Federated learning over a device-centric cell-free network</title>
+  <desc id="desc">The server broadcasts a model to three devices over the DCCF network. Each device uses the local model and private data to compute local gradients. Gradients travel back to the server for a weighted average and a global model update.</desc>
+  <defs>
+    <g id="neural">
+      <path d="M-36 -13L0 -26 36 -13 0 0 -36 -13 0 26 36 13 0 0 -36 13 0 -26 36 13M-36 13L0 26 36 -13" fill="none" stroke="#72777a" stroke-width="2.2"/>
+      <g fill="currentColor"><circle cx="-36" cy="-13" r="7.2"/><circle cx="-36" cy="13" r="7.2"/><circle cy="-26" r="7.2"/><circle r="7.2"/><circle cy="26" r="7.2"/><circle cx="36" cy="-13" r="7.2"/><circle cx="36" cy="13" r="7.2"/></g>
+    </g>
+    <g id="model" fill="none" stroke="currentColor" stroke-width="3">
+      <path d="M-3 -29C-6 -40 -23 -39 -24 -26Q-36 -24 -33 -12C-45 -7 -44 10 -34 14Q-35 26 -24 27C-23 40 -5 40 -3 28Z" fill="white"/>
+      <path d="M-23 -26Q-23 -17 -14 -16M-33 -12Q-21 -14 -23 -5M-4 -8Q-14 -10 -14 0Q-15 6 -23 6M-34 14Q-25 9 -22 18M-24 27Q-22 17 -13 19M-3 9Q-11 9 -11 14" stroke="currentColor" stroke-width="2.6"/>
+      <path d="M0 -25H11L16 -32H26M0 -13H19L28 -20H37M0 0H11L17 -6 24 5 30 0H38M0 14H21L28 19H37M0 25H11L16 32H25"/>
+      <g fill="white"><circle cx="26" cy="-32" r="4"/><circle cx="37" cy="-20" r="4"/><circle cx="38" cy="0" r="4"/><circle cx="37" cy="19" r="4"/><circle cx="26" cy="32" r="4"/></g>
+    </g>
+    <g id="data" fill="#fff" stroke="#22282d" stroke-width="2.9">
+      <path d="M-29 -19V19C-29 35 29 35 29 19V-19" fill="#edf0f1"/>
+      <path d="M-29 0C-29 16 29 16 29 0" fill="none"/>
+      <ellipse cy="-19" rx="29" ry="11"/>
+      <path d="M-19 2h1M-19 20h1" stroke-width="3.7" stroke-linecap="round"/>
+    </g>
+    <g id="grad-arrow" fill="none" stroke="#42494e" stroke-width="3.1"><path d="M0 0H34"/><path d="M44 0L28 -6 31 0 28 6Z" stroke="none" fill="#42494e"/></g>
+    <g id="server" stroke="#22282d" stroke-width="3">
+      <path d="M-67 24L0 -9 67 24V35L0 69 -67 35Z" fill="#edf0f1"/>
+      <path d="M-67 24L0 -9 67 24 0 58Z" fill="#ffffff"/>
+      <path d="M-40 24L0 -58 40 24 0 44Z" fill="#ffffff"/>
+      <path d="M0 44V-58M-40 24L20 -17 -26 -9 0 15 26 -9 -20 -17 40 24M-14 -29L0 -20 14 -29" fill="none"/>
+      <circle cy="-58" r="5" fill="#244f80" stroke="none"/>
+    </g>
+    <g id="phone" stroke="#22282d" stroke-width="3.2">
+      <rect x="-23" y="-51" width="62" height="100" rx="8" fill="white"/>
+      <rect x="-15" y="-39" width="46" height="74" rx="3" stroke="none" fill="#dee1e3"/>
+      <path d="M5 42H11"/>
+      <rect x="-42" y="-18" width="40" height="69" rx="6" fill="white"/>
+      <rect x="-35" y="-9" width="26" height="43" rx="2" fill="#dee1e3" stroke="none"/>
+      <circle cx="-22" cy="42" r="2.6" stroke="none"/>
+    </g>
+    <g id="mobile-robot" fill="#fff" stroke="#22282d" stroke-width="3.2">
+      <rect x="-39" y="19" width="78" height="20" rx="10" fill="#edf0f1"/>
+      <path d="M-13 19V8H13V19M-17 -20V-25a17 16 0 0 1 34 0V-20Z" fill="#edf0f1"/>
+      <path d="M-30 4V-9L-19 -20H19L30 -9V4M-16 -19V-5A16 16 0 0 0 16 -5V-19"/>
+      <path d="M-4 -9H4M-27 29H-26M-14 29H-13M0 29H1M13 29H14M26 29H27" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g id="arm" fill="#ffffff" stroke="#22282d" stroke-width="3">
+      <path d="M-43 33H43V40H-43ZM-39 32V14H-30V32M-22 31V-39H-6V18H4V32M7 20H38V31H7Z" fill="#edf0f1"/>
+      <path d="M-13 -21L13 -12 9 -3 -17 -12Z"/><circle cx="12" cy="-8" r="6" fill="#edf0f1"/>
+      <path d="M24 -15H43V-1H24ZM24 5H43V15H24ZM28 -6L32 -10M35 -6L39 -10M28 11L31 8M35 11L38 8" stroke-width="3"/>
+    </g>
+  </defs>
+  <rect width="100%" height="100%" fill="#fff"/>
+  <g stroke-width="2.4" stroke-dasharray="12 8" stroke="#737b82">
+    <rect x="14" y="16" width="400" height="652" rx="12" fill="#ffffff"/>
+    <rect x="786" y="16" width="400" height="652" rx="12" fill="#ffffff" stroke="#737b82"/>
+  </g>
+  <use xlink:href="#server" transform="translate(152 115) scale(.93)"/>
+  <text x="294" y="129" font-size="36" font-weight="700" fill="#1c2834">Server</text>
+  <g font-size="31" font-weight="400">
+    <text x="214" y="223">Weighted</text><text x="214" y="255">average</text>
+    <text x="309" y="428">Global</text><text x="309" y="462">model update</text>
+    <text x="146" y="522">Local gradients</text>
+  </g>
+  <use xlink:href="#neural" transform="translate(80 248)" color="#244f80"/>
+  <use xlink:href="#neural" transform="translate(80 348)" color="#a65a21"/>
+  <use xlink:href="#neural" transform="translate(80 448)" color="#49705b"/>
+  <use xlink:href="#grad-arrow" transform="translate(124 273) rotate(37) scale(1.27)"/>
+  <use xlink:href="#grad-arrow" transform="translate(130 348) scale(.9)"/>
+  <use xlink:href="#grad-arrow" transform="translate(124 423) rotate(-37) scale(1.27)"/>
+  <circle cx="214" cy="348" r="35" stroke="#22282d" stroke-width="3" fill="white"/>
+  <path d="M230 337L227 331H200L215 348 200 365H228L231 358" fill="none" stroke="#282d33" stroke-width="4"/>
+  <use xlink:href="#grad-arrow" transform="translate(259 348) scale(.87)"/>
+  <use xlink:href="#model" transform="translate(351 348)" color="#803c2e"/>
+  <g fill="#234c7d" font-size="33" font-weight="700">
+    <g font-size="29" font-weight="400">
+      <circle cx="55" cy="611" r="18" stroke="#234c7d" stroke-width="2.5" fill="none"/><text x="55" y="621">4</text>
+    </g>
+    <text x="86" y="622" text-anchor="start">Global aggregation</text>
+    <circle cx="459" cy="138" r="18" stroke="#234c7d" stroke-width="2.5" fill="none"/><text x="459" y="148" font-weight="400" font-size="29">1</text>
+    <text x="488" y="149" text-anchor="start">Model broadcast</text>
+  </g>
+  <g stroke="#3c464d" fill="none" stroke-width="3.6">
+    <path d="M434 181H752M766 503H448" stroke-dasharray="16 10"/>
+    <path d="M770 181L744 172 750 181 744 190ZM430 503L456 494 450 503 456 512Z" fill="#3c464d" stroke="none"/>
+  </g>
+  <g stroke="#303c46" stroke-width="2.9" fill="white">
+    <path d="M469 365C423 354 428 296 470 294C472 263 500 249 530 257C553 227 590 235 612 248C632 220 678 237 689 260C719 247 748 271 742 299C777 312 772 352 748 363C770 397 721 422 687 418C669 455 624 448 607 434C576 459 531 441 525 419C483 428 451 401 469 365Z"/>
+    <path d="M471 294q7 -1 14 3M530 257l12 6M612 248l-5 8M689 260l6 10M742 299q-1 8 -9 15M748 363l-9 -8M687 418q4 -16 -6 -23M607 434l-8 -8M525 419l-1 -9M469 365l12 2" fill="none"/>
+  </g>
+  <text x="600" y="354" font-size="37" font-weight="400">DCCF network</text>
+  <g fill="#234c7d" font-weight="700">
+    <circle cx="446" cy="547" r="18" stroke="#234c7d" stroke-width="2.5" fill="none"/><text x="446" y="557" font-weight="400" font-size="29">3</text>
+    <text x="474" y="558" text-anchor="start" font-size="30">Gradient transmission</text>
+    <circle cx="832" cy="67" r="18" stroke="#234c7d" stroke-width="2.5" fill="none"/><text x="832" y="77" font-weight="400" font-size="29">2</text>
+    <text x="862" y="78" text-anchor="start" font-size="33">Local computation</text>
+  </g>
+  <rect x="852" y="122" width="311" height="318" rx="0" fill="white" stroke="#737b82" stroke-width="2.6" stroke-dasharray="9 8"/>
+  <use xlink:href="#phone" transform="translate(857 280) scale(.91)"/>
+  <text x="858" y="366" fill="#20262b" font-size="29" font-weight="400" stroke="#ffffff" stroke-width="10" paint-order="stroke">Device</text>
+  <use xlink:href="#model" transform="translate(975 178) scale(.88)" color="#244f80"/>
+  <g font-size="28">
+    <text x="975" y="243">Local model</text>
+    <path d="M961 281h28M975 267v28" stroke="#20262b" stroke-width="3.7"/>
+    <use xlink:href="#data" transform="translate(975 346)"/>
+    <text x="975" y="413">Privacy data</text>
+    <path d="M1019 273H1044V264L1061 281 1044 298V289H1019Z" fill="white" stroke="#244f80" stroke-width="2.7"/>
+    <use xlink:href="#neural" transform="translate(1100 235)" color="#244f80"/>
+    <text x="1101" y="314">Local</text><text x="1101" y="345">gradients</text>
+    <use xlink:href="#mobile-robot" transform="translate(849 545)"/>
+    <text x="849" y="621">Device</text>
+    <use xlink:href="#neural" transform="translate(937 513) scale(.91)" color="#a65a21"/>
+    <use xlink:href="#data" transform="translate(937 592) scale(.92)"/>
+    <use xlink:href="#arm" transform="translate(1035 545)"/>
+    <text x="1035" y="621">Device</text>
+    <use xlink:href="#neural" transform="translate(1127 513) scale(.91)" color="#49705b"/>
+    <use xlink:href="#data" transform="translate(1127 592) scale(.92)"/>
+  </g>
+</svg>

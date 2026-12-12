@@ -1,0 +1,68 @@
+{%- comment -%}
+  Only papers listed in _data/selected_research.yml can appear here.
+  Use the publication records directly, ordered by year and month, newest first.
+{%- endcomment -%}
+{%- assign sr_visible = site.papers | where_exp: 'p', 'p.hidden != true' -%}
+{%- assign sr_years = sr_visible | group_by: 'year' | sort: 'name' | reverse -%}
+{%- capture sr_entries -%}
+  {%- for sr_year in sr_years -%}
+    {%- assign sr_papers = sr_year.items | sort: 'month', 'first' | reverse -%}
+    {%- for sr_paper in sr_papers -%}
+      {%- assign sr_key = sr_paper.path | split: '/' | last | remove: '.md' -%}
+      {%- assign sr_item = site.data.selected_research | where: 'paper', sr_key | first -%}
+      {%- unless sr_item -%}{%- continue -%}{%- endunless -%}
+      {%- assign sr_url = sr_paper.link | default: sr_paper.arxiv | default: '' | strip -%}
+      {%- assign sr_names = sr_paper.authors | split: ', ' -%}
+      {%- assign sr_details = sr_paper.details | default: '' | strip -%}
+      {%- assign sr_date = sr_details | split: ', ' | last -%}
+      {%- assign sr_count = sr_item.citations | append: '' | strip -%}
+      {%- assign sr_number = sr_count | plus: 0 -%}
+      {%- assign sr_integer = sr_number | floor | append: '' -%}
+      {%- capture sr_links -%}{% include paper-links.html paper=sr_paper %}{%- endcapture -%}
+      {%- assign sr_links = sr_links | strip -%}
+      <article class="selected-entry">
+        <button type="button" class="selected-figure" data-filename="{{ sr_item.filename | default: sr_key | escape }}" aria-haspopup="dialog" aria-label="Enlarge figure for {{ sr_paper.title | escape }}">
+          <img width="{{ sr_item.width | escape }}" height="{{ sr_item.height | escape }}" src="{{ sr_item.figure | relative_url | escape }}" alt="{{ sr_item.alt | escape }}"{% if sr_item.original and sr_item.original != '' %} data-original="{{ sr_item.original | relative_url | escape }}"{% endif %} draggable="false" loading="lazy">
+          <span class="enlarge-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span>
+        </button>
+        <div class="selected-details">
+          <h3>{% if sr_url != '' %}<a href="{{ sr_url | escape }}" target="_blank" rel="noopener noreferrer">{{ sr_paper.title | escape }}</a>{% else %}{{ sr_paper.title | escape }}{% endif %}</h3>
+          <p class="authors">{% for sr_name in sr_names %}<span class="sr-unit">{{ sr_name | escape | replace: 'Zhihao Dong', '<strong>Zhihao Dong</strong>' }}{% unless forloop.last %},{% endunless %}</span>{% unless forloop.last %}{{ ' ' }}{% endunless %}{% endfor %}</p>
+          <p class="selected-venue">{{ sr_paper.venue | escape }}{% if sr_details != '' %}, {% if sr_details != sr_date %}<span class="sr-unit">{{ sr_details | remove: sr_date | strip | escape }}</span> {% endif %}<span class="selected-date">{{ sr_date | escape }}</span>{% endif %}</p>
+          {% if sr_item.recognition and sr_item.recognition != '' %}
+          <p class="recognition"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 13 5 22l7-3 7 3-2.5-9" fill="#fff8e7"/><circle cx="12" cy="8.5" r="7" fill="#fff7e0"/><path d="m12 4.8 1.1 2.5 2.7.3-2 1.9.5 2.7L12 11l-2.3 1.2.5-2.7-2-1.9 2.7-.3Z" fill="currentColor" stroke="none"/></svg>{{ sr_item.recognition | escape }}</p>
+          {% endif %}
+          <p class="paper-links">{{ sr_links }}{% if sr_count != '' and sr_count == sr_integer and sr_number >= 0 %}<span class="citation-count">{{ sr_integer }} {% if sr_number == 1 %}citation{% else %}citations{% endif %}</span>{% endif %}</p>
+        </div>
+      </article>
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign sr_entries = sr_entries | strip -%}
+{%- if sr_entries != '' -%}
+<section id="selected-research" aria-labelledby="selected-research-heading">
+  <h2 id="selected-research-heading">Selected Research</h2>
+  <div class="selected-list">
+    {{ sr_entries }}
+  </div>
+  <dialog id="figure-dialog" aria-labelledby="figure-title">
+    <div class="figure-top">
+      <h3 id="figure-title"></h3>
+      <button class="figure-close" type="button" aria-label="Close figure"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg></button>
+    </div>
+    <div class="enlarged" tabindex="0" aria-label="Figure"></div>
+    <div class="figure-tools">
+      <div class="figure-switch" role="group" aria-label="Figure version">
+        <button type="button" value="web" aria-pressed="true">Web</button>
+        <button type="button" value="original" aria-pressed="false">Original</button>
+      </div>
+      <div class="figure-scale" role="group" aria-label="Zoom">
+        <button type="button" aria-label="Zoom out" data-zoom="-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12"/></svg></button>
+        <button type="button" aria-label="Fit to window" data-zoom="0" title="Fit to window">Fit</button>
+        <button type="button" aria-label="Zoom in" data-zoom="1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M8 2v12"/></svg></button>
+      </div>
+      <a class="save-figure" download aria-label="Download SVG" title="Download SVG"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v3q0 1 1 1h12q1 0 1-1v-3"/></svg><span>Download SVG</span></a>
+    </div>
+  </dialog>
+</section>
+{%- endif -%}

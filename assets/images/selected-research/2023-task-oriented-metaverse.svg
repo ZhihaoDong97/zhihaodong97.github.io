@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc" fill="none" stroke-linecap="butt" stroke-linejoin="miter" font-family="Times New Roman, Liberation Serif, Times, serif">
+  <title id="title">Task-oriented communications for the industrial metaverse</title>
+  <desc id="desc">In the real world, industrial devices and mixed-reality users exchange data through three access points connected to an edge data center. The physical machines are mirrored by digital twins in the virtual world, with metaverse applications below.</desc>
+  <defs>
+    <!-- The real and virtual sides deliberately use the very same machine geometry. -->
+    <g id="im-radio" fill="none" stroke="currentColor" stroke-width="2.5">
+      <path d="M-15 6Q0 -6 15 6M-10 12Q0 4 10 12M-5 18Q0 14 5 18"/>
+    </g>
+    <g id="im-mobile">
+      <use xlink:href="#im-radio"/>
+      <g stroke="#20262b" stroke-width="3" fill="white">
+        <path d="M-13 38a13 13 0 0 1 26 0Z" fill="currentColor" fill-opacity=".07"/>
+        <path d="M-13 48-25 58V71M13 48 25 58V71"/>
+        <rect x="-13" y="46" width="26" height="32" rx="2"/>
+        <path d="M-12 66h24"/>
+        <rect x="-32" y="78" width="64" height="15" rx="7.5" fill="currentColor" fill-opacity=".12"/>
+      </g>
+      <g fill="currentColor">
+        <rect x="-4" y="53" width="8" height="6" rx="3"/>
+        <circle cx="-21" cy="85.5" r="2.8"/><circle cx="-10.5" cy="85.5" r="2.8"/><circle cy="85.5" r="2.8"/><circle cx="10.5" cy="85.5" r="2.8"/><circle cx="21" cy="85.5" r="2.8"/>
+      </g>
+    </g>
+    <g id="im-arm">
+      <use xlink:href="#im-radio"/>
+      <g stroke="#20262b" stroke-width="2.9" fill="white">
+        <path d="M-37 92h74M-32 92v-6h6v6M26 92v-6h6v6"/>
+        <path d="M-7 82V73L-20 60l-1-9L-7 34q3-5 9-5h19v11H4l-9 12 10 12q3 3 3 8v10Z" fill="currentColor" fill-opacity=".07"/>
+        <circle cx="-14" cy="54" r="10"/>
+        <circle cx="-14" cy="54" r="3.5" stroke="none" fill="currentColor"/>
+        <path d="M21 34.5h6m11-7-6-2-5 5v9l5 5 6-2" stroke="currentColor"/>
+        <path d="M-19 92q0-10 10-10H9q10 0 10 10Z"/>
+      </g>
+    </g>
+    <g id="im-belt">
+      <use xlink:href="#im-radio"/>
+      <g stroke="#20262b" stroke-width="2.8" fill="white">
+        <rect x="-44" y="78" width="88" height="17" rx="8.5"/>
+        <rect x="-27" y="28" width="54" height="11" rx="3" fill="currentColor" fill-opacity=".07"/>
+        <path d="M-15 39v56h30V39Z"/>
+        <rect x="-8.5" y="49" width="17" height="24" rx="2" fill="currentColor" fill-opacity=".13"/>
+        <path d="M-6 41H6M-7 81v6M0 81v6M7 81v6M3 55l-6 5h6l-6 6" stroke-width="2.8" stroke="currentColor"/>
+      </g>
+      <g fill="currentColor"><circle cx="-35" cy="86.5" r="3.4"/><circle cx="-24" cy="86.5" r="3.4"/><circle cx="35" cy="86.5" r="3.4"/><circle cx="24" cy="86.5" r="3.4"/></g>
+    </g>
+    <g id="im-station">
+      <use xlink:href="#im-radio" x="-12"/>
+      <g stroke="#20262b" stroke-width="2.8" fill="white">
+        <path d="M-37 96H39V87H-28V67H-37Z"/>
+        <path d="M-22 87V77H6V87M-21 77V28H-5V77Z" fill="currentColor" fill-opacity=".07"/>
+        <path d="M-12 42 9 48 6 58-15 52Z"/>
+        <circle cx="8" cy="53" r="6.5" fill="white" stroke="currentColor"/>
+        <rect x="20" y="48" width="19" height="14" rx="2"/><rect x="20" y="68" width="19" height="14" rx="2"/>
+        <path d="M26 57l5-4m-5 24 5-4" stroke-width="2.9" stroke="currentColor"/>
+      </g>
+    </g>
+    <g id="im-machines">
+      <use xlink:href="#im-mobile" x="112"/>
+      <use xlink:href="#im-mobile" x="240" y="7"/>
+      <use xlink:href="#im-arm" x="49" y="111"/>
+      <use xlink:href="#im-belt" x="180" y="123"/>
+      <use xlink:href="#im-station" x="311" y="108"/>
+    </g>
+    <g id="im-ap" color="#252b30">
+      <use xlink:href="#im-radio" transform="scale(1.33)"/>
+      <g stroke="#20262b" stroke-width="3.3">
+        <path d="m-43 98 43-25 43 25v10l-43 25-43-25Z" fill="#e7eaec"/>
+        <path d="m-43 98 43 24 43-24L0 73Z" fill="white"/>
+        <path d="M0 122v11M-28 96 0 34l28 62M0 34v77M-28 96l28 15 28-15"/>
+        <path d="M-28 96 17 72-9 54 0 50 9 54-17 72 28 96M-17 72 0 80 17 72M-9 54l9 6 9-6" stroke="#252b30" stroke-width="2.4"/>
+      </g>
+      <circle cy="34" r="4.6" fill="#214f78"/>
+    </g>
+    <g id="im-link" fill="#fff" stroke="#282e32" stroke-width="3">
+      <path d="M-30 0 6-11 2-2 30 0-6 11-2 2Z"/>
+    </g>
+    <g id="im-rack">
+      <rect x="-37" y="0" width="74" height="22" rx="1" fill="white" stroke="#20262b" stroke-width="2.9"/>
+      <path d="M-27 11h16" stroke="#252b30" stroke-width="2.8"/>
+      <g fill="#282e32"><circle cx="6" cy="11" r="3.2"/><circle cx="16" cy="11" r="3.2"/><circle cx="26" cy="11" r="3.2"/></g>
+    </g>
+    <g id="im-head" stroke="#20262b" stroke-width="2.7" fill="white">
+      <use xlink:href="#im-radio" color="#252b30" x="-9"/>
+      <path d="M-20 100v-21q-11-10-11-25c0-35 50-37 54-6l3 19 5 9-6 1v8q0 6-5 6l-10-1v10" fill="#fff"/>
+      <path d="M10 90q-8-2-12-9"/>
+      <path d="M-31 53h24v10h-24ZM-13 49V29q0-4 8-4v24Z"/>
+      <path d="M-3 51q9-7 30-7 8 0 8 7v15q0 5-7 5l-28-4Z" fill="#e7eaec"/>
+      <rect x="-17" y="44" width="17" height="27" rx="8" fill="#fff"/>
+      <path d="M17 52h9" stroke="#252b30"/>
+    </g>
+  </defs>
+  <rect width="100%" height="100%" fill="#fff"/>
+  
+  <!-- The indentation of the virtual side points at the edge data center. -->
+  <path d="M725 29V15H15V685H725V327.4M725 126V259.5" fill="none" stroke="#727981" stroke-width="2.2"/>
+  <path d="M763 29V15H1185V685H763V367L692 293 763 221V126" fill="none" stroke="#727981" stroke-width="2.2"/>
+  <g fill="none" stroke-width="3.2">
+    <path d="M678 66Q732 49 792 56" stroke="#214f78"/>
+    <path d="M806 93Q753 109 693 103" stroke="#90522c"/>
+  </g>
+  <path d="M811 59L785 45 790 56 783 65Z" fill="#214f78"/>
+  <path d="M674 101L701 114 695 103 703 94Z" fill="#90522c"/>
+  <g font-size="36" text-anchor="middle" font-weight="700">
+    <text x="574" y="80" fill="#214f78">Real World</text>
+    <text x="969" y="80" fill="#90522c">Virtual World</text>
+  </g>
+  <g font-size="31" fill="#20262b" font-weight="400" text-anchor="middle">
+    <text x="218" y="73">Real-Time</text>
+    <text x="218" y="108">Data Exchange</text>
+  </g>
+  <g fill="#fff" stroke-dasharray="13 7" stroke-width="2.5">
+    <rect x="35" y="161" width="373" height="305" rx="6" stroke="#214f78"/>
+    <rect x="787" y="140" width="374" height="305" rx="6" stroke="#90522c"/>
+  </g>
+  <use xlink:href="#im-machines" x="42" y="177" color="#252b30"/>
+  <use xlink:href="#im-machines" x="794" y="156" color="#252b30"/>
+  <g font-weight="400" text-anchor="middle">
+    <text x="221.5" y="440" font-size="29" fill="#214f78" letter-spacing="-.3">Massive Number of Devices</text>
+    <text x="974" y="420" font-size="31" fill="#90522c">Digital Twin</text>
+  </g>
+  <!-- All three access points terminate at the same edge rack. -->
+  <path d="M500 208C534 226 587 235 606 268M537 395C572 383 582 315 606 291M502 607C555 539 533 406 606 323" fill="none" stroke="#364453" stroke-width="2.7"/>
+  <use xlink:href="#im-ap" x="472" y="92"/>
+  <use xlink:href="#im-ap" x="510" y="277"/>
+  <use xlink:href="#im-ap" x="474" y="490"/>
+  <use xlink:href="#im-link" transform="translate(387 121) rotate(-32)"/>
+  <use xlink:href="#im-link" transform="translate(446 313) rotate(-32)"/>
+  <use xlink:href="#im-link" transform="translate(398 528) rotate(-17)"/>
+  <g transform="translate(643 253)">
+    <rect x="-27" y="12" width="54" height="52" fill="#e7eaec" stroke="#20262b" stroke-width="2.7"/>
+    <use xlink:href="#im-rack"/>
+    <use xlink:href="#im-rack" y="27"/>
+    <use xlink:href="#im-rack" y="54"/>
+  </g>
+  <g fill="#20262b" font-size="28" text-anchor="middle" font-weight="400">
+    <text x="642" y="392">Edge</text>
+    <text x="642" y="424" letter-spacing="-.4">Data Center</text>
+    <text x="505" y="653" font-size="31">Access Point</text>
+  </g>
+  <path d="M123 598C51 616 34 536 84 505" fill="none" stroke="#214f78" stroke-width="3"/><path d="M58 508L99 497 77 531 79 512Z" fill="#214f78"/>
+  <use xlink:href="#im-head" x="170" y="501"/>
+  <use xlink:href="#im-head" transform="translate(310 501) scale(-1 1)"/>
+  <text x="215" y="653" fill="#20262b" font-size="31" text-anchor="middle" font-weight="400">Mixed Reality</text>
+  <!-- Application symbols, in original order: AI, analytics, trends, and more. -->
+  <g transform="translate(840 543)" stroke-width="2.9" stroke="#282e32">
+    <path d="M0-26C-3-38-18-35-19-25Q-33-23-29-10Q-41-3-32 7Q-39 20-24 23C-20 36-6 38 0 28Z" fill="#e7eaec"/>
+    <path d="M-19-25Q-16-15-9-17M-29-10Q-19-12-17-5M-32 7Q-20 12-16 3M-24 23Q-23 14-9 15M0-19H11L19-27M0-8H16L25-15M0 3H29M0 13H14L24 21M0 24H10L16 32"/>
+    <g fill="white"><circle cx="20" cy="-28" r="4"/><circle cx="27" cy="-16" r="4"/><circle cx="31" cy="3" r="4"/><circle cx="27" cy="22" r="4"/><circle cx="18" cy="33" r="4"/></g>
+  </g>
+  <g transform="translate(937 543)" stroke="#262d32" stroke-width="3" fill="#e7eaec">
+    <path d="M-33 31V3H-23V31ZM-15 31V-10H-5V31ZM3 31V-24H13V31Z"/>
+    <circle cx="6" cy="-7" r="25" fill="white" fill-opacity=".28" stroke="#20262b"/>
+    <path d="M24 12 38 26" stroke="#20262b" stroke-width="4"/>
+  </g>
+  <g transform="translate(1045 543)" stroke="#262d32" stroke-width="3.2">
+    <path d="M-31 1 -9-21 6-6 32-32M16-32H32V-16"/>
+    <path d="M-25 32V20M-9 32V1M7 32V13M23 32V-2" stroke="#20262b" stroke-width="4.5"/>
+  </g>
+  <g fill="#506980"><circle cx="1111" cy="544" r="4.2"/><circle cx="1128" cy="544" r="4.2"/><circle cx="1145" cy="544" r="4.2"/></g>
+  <text x="974" y="640" fill="#20262b" font-size="28" font-weight="400" text-anchor="middle">Metaverse Applications</text>
+</svg>
