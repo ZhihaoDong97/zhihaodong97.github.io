@@ -1,43 +1,49 @@
-# 仅用于 Selected Research。引用次数填写非负整数，例如 citations: 25，留空时不显示。
-# paper 对应 _papers 下的文件名（不含 .md）。题名、作者、出处和链接从该论文读取。
-
 - paper: 2026-cell-free-twc
-  citations:
   figure: /assets/images/selected-research/2026-cell-free-twc.svg
   original: /assets/images/selected-research/2026-cell-free-twc-original.png
   filename: TWC-2026-Cell-Free-Federated-Learning
   width: 1200
   height: 684
   alt: >-
-    The server broadcasts a model to three devices over the DCCF network. Each device uses the local model and private data to compute local gradients. Gradients travel back to the server for a weighted average and a global model update.
-
+    The server broadcasts a model to three devices over the DCCF network. Each
+    device uses the local model and private data to compute local gradients.
+    Gradients travel back to the server for a weighted average and a global
+    model update.
 - paper: 2024-metaverse-book
-  citations:
   figure: /assets/images/selected-research/2024-metaverse-book.svg
   original: /assets/images/selected-research/2024-metaverse-book-original.png
   filename: IET-2024-Metaverse-Data-Privacy
   width: 1200
   height: 770
   alt: >-
-    Clients A and B in the real world each map in real time to their own digital twins via wireless links. Privacy exclusivity between the clients applies in both worlds. The digital twins support the metaverse application. AI models support sensing and feedback, smart transmission, and data fusion, analysis and application.
-
+    Clients A and B in the real world each map in real time to their own digital
+    twins via wireless links. Privacy exclusivity between the clients applies in
+    both worlds. The digital twins support the metaverse application. AI models
+    support sensing and feedback, smart transmission, and data fusion, analysis
+    and application.
 - paper: 2023-task-oriented-metaverse
-  citations:
+  citations: 19
   figure: /assets/images/selected-research/2023-task-oriented-metaverse.svg
   original: /assets/images/selected-research/2023-task-oriented-metaverse-original.png
   filename: IoTM-2023-Industrial-Metaverse
   width: 1200
   height: 700
   alt: >-
-    In the real world, industrial devices and mixed-reality users exchange data through three access points connected to an edge data center. The physical machines are mirrored by digital twins in the virtual world, with metaverse applications below.
+    In the real world, industrial devices and mixed-reality users exchange data
+    through three access points connected to an edge data center. The physical
+    machines are mirrored by digital twins in the virtual world, with metaverse
+    applications below.
   recognition: Among IEEE IoTM’s 50 most popular articles
-
 - paper: 2022-platoon-tvt
-  citations:
+  citations: 27
   figure: /assets/images/selected-research/2022-platoon-tvt.svg
   original: /assets/images/selected-research/2022-platoon-tvt-original.png
   filename: TVT-2022-C-V2X-Platoons
   width: 1200
   height: 760
   alt: >-
-    The cellular network has backhaul links to the remote driving operator and the roadside unit. The roadside unit connects to the intelligent sensor over backhaul, and to the platoon and the remotely driven car over radio. The sensor communicates with the automated car. A video link connects a car and a bus. A pedestrian link connects another car and a pedestrian.
+    The cellular network has backhaul links to the remote driving operator and
+    the roadside unit. The roadside unit connects to the intelligent sensor over
+    backhaul, and to the platoon and the remotely driven car over radio. The
+    sensor communicates with the automated car. A video link connects a car and
+    a bus. A pedestrian link connects another car and a pedestrian.
