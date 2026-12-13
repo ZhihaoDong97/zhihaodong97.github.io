@@ -1,42 +1,63 @@
 {%- comment -%}
-  Only papers listed in _data/selected_research.yml can appear here.
-  Use the publication records directly, ordered by year and month, newest first.
+  The CMS file is an independent list. Within each month, keep its manual order.
+  Only the link renderer is shared with Publications.
 {%- endcomment -%}
-{%- assign sr_visible = site.papers | where_exp: 'p', 'p.hidden != true' -%}
-{%- assign sr_years = sr_visible | group_by: 'year' | sort: 'name' | reverse -%}
+{%- assign sr_month_names = 'January,February,March,April,May,June,July,August,September,October,November,December' | split: ',' -%}
 {%- capture sr_entries -%}
-  {%- for sr_year in sr_years -%}
-    {%- assign sr_papers = sr_year.items | sort: 'month', 'first' | reverse -%}
-    {%- for sr_paper in sr_papers -%}
-      {%- assign sr_key = sr_paper.path | split: '/' | last | remove: '.md' -%}
-      {%- assign sr_item = site.data.selected_research | where: 'paper', sr_key | first -%}
-      {%- unless sr_item -%}{%- continue -%}{%- endunless -%}
-      {%- assign sr_url = sr_paper.link | default: sr_paper.arxiv | default: '' | strip -%}
-      {%- assign sr_names = sr_paper.authors | split: ', ' -%}
-      {%- assign sr_details = sr_paper.details | default: '' | strip -%}
-      {%- assign sr_date = sr_details | split: ', ' | last -%}
-      {%- assign sr_count = sr_item.citations | append: '' | strip -%}
-      {%- assign sr_number = sr_count | plus: 0 -%}
-      {%- assign sr_integer = sr_number | floor | append: '' -%}
-      {%- capture sr_links -%}{% include paper-links.html paper=sr_paper %}{%- endcapture -%}
-      {%- assign sr_links = sr_links | strip -%}
-      <article class="selected-entry">
-        <button type="button" class="selected-figure" aria-haspopup="dialog" aria-label="Enlarge figure for {{ sr_paper.title | escape }}">
-          <img width="{{ sr_item.width | escape }}" height="{{ sr_item.height | escape }}" src="{{ sr_item.figure | relative_url | escape }}" alt="{{ sr_item.alt | escape }}" draggable="false" loading="lazy">
-          <span class="enlarge-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span>
-        </button>
-        <div class="selected-details">
-          <h3>{% if sr_url != '' %}<a href="{{ sr_url | escape }}" target="_blank" rel="noopener noreferrer">{{ sr_paper.title | escape }}</a>{% else %}{{ sr_paper.title | escape }}{% endif %}</h3>
-          <p class="authors">{% for sr_name in sr_names %}<span class="sr-unit">{{ sr_name | escape | replace: 'Zhihao Dong', '<strong>Zhihao Dong</strong>' }}{% unless forloop.last %},{% endunless %}</span>{% unless forloop.last %}{{ ' ' }}{% endunless %}{% endfor %}</p>
-          <p class="selected-venue">{{ sr_paper.venue | escape }}{% if sr_details != '' %}, {% if sr_details != sr_date %}<span class="sr-unit">{{ sr_details | remove: sr_date | strip | escape }}</span> {% endif %}<span class="selected-date">{{ sr_date | escape }}</span>{% endif %}</p>
-          {% if sr_item.recognition and sr_item.recognition != '' %}
-          <p class="recognition"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 13 5 22l7-3 7 3-2.5-9" fill="#fff8e7"/><circle cx="12" cy="8.5" r="7" fill="#fff7e0"/><path d="m12 4.8 1.1 2.5 2.7.3-2 1.9.5 2.7L12 11l-2.3 1.2.5-2.7-2-1.9 2.7-.3Z" fill="currentColor" stroke="none"/></svg>{{ sr_item.recognition | escape }}</p>
+  {%- if site.data.selected_research.size > 0 -%}
+    {%- assign sr_visible = site.data.selected_research | where_exp: 'entry', 'entry.hidden != true' -%}
+    {%- assign sr_dates = sr_visible | group_by_exp: 'entry', 'entry.year | times: 100 | plus: entry.month' | sort: 'name' | reverse -%}
+    {%- for sr_group in sr_dates -%}
+      {%- for sr_item in sr_group.items -%}
+        {%- assign sr_title = sr_item.title | default: '' | strip -%}
+        {%- if sr_title == '' -%}{%- continue -%}{%- endif -%}
+        {%- assign sr_figure = sr_item.figure | default: '' | strip -%}
+        {%- assign sr_alt = sr_item.alt | default: '' | strip | default: sr_title -%}
+        {%- assign sr_names = sr_item.authors | default: '' | strip | split: ', ' -%}
+        {%- assign sr_venue = sr_item.venue | default: '' | strip -%}
+        {%- assign sr_details = sr_item.details | default: '' | strip -%}
+        {%- assign sr_year = sr_item.year | append: '' | strip -%}
+        {%- assign sr_month = sr_item.month | plus: 0 -%}
+        {%- assign sr_date = sr_year -%}
+        {%- if sr_year != '' and sr_month >= 1 and sr_month <= 12 -%}
+          {%- assign sr_index = sr_month | minus: 1 -%}
+          {%- assign sr_date = sr_month_names[sr_index] | append: ' ' | append: sr_year -%}
+        {%- endif -%}
+        {%- assign sr_url = sr_item.link | default: sr_item.arxiv | default: '' | strip -%}
+        {%- if sr_url == '' and sr_item.pdf and sr_item.pdf != '' -%}
+          {%- assign sr_url = sr_item.pdf | relative_url -%}
+        {%- endif -%}
+        {%- assign sr_count = sr_item.citations | append: '' | strip -%}
+        {%- assign sr_number = sr_count | plus: 0 -%}
+        {%- assign sr_integer = sr_number | floor | append: '' -%}
+        {%- capture sr_links -%}{% include paper-links.html paper=sr_item %}{%- endcapture -%}
+        {%- assign sr_links = sr_links | strip -%}
+        <article class="selected-entry">
+          {% if sr_figure != '' %}
+          <button type="button" class="selected-figure" aria-haspopup="dialog" aria-label="Enlarge figure for {{ sr_title | escape }}">
+            <img{% if sr_item.width and sr_item.height %} width="{{ sr_item.width | escape }}" height="{{ sr_item.height | escape }}"{% endif %} src="{{ sr_figure | relative_url | escape }}" alt="{{ sr_alt | escape }}" draggable="false" loading="lazy">
+            <span class="enlarge-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span>
+          </button>
           {% endif %}
-          <p class="paper-links">{{ sr_links }}{% if sr_count != '' and sr_count == sr_integer and sr_number >= 0 %}<span class="citation-count">{{ sr_integer }} {% if sr_number == 1 %}citation{% else %}citations{% endif %}</span>{% endif %}</p>
-        </div>
-      </article>
+          <div class="selected-details"{% if sr_figure == '' %} style="grid-column: 1 / -1"{% endif %}>
+            <h3>{% if sr_url != '' %}<a href="{{ sr_url | escape }}" target="_blank" rel="noopener noreferrer">{{ sr_title | escape }}</a>{% else %}{{ sr_title | escape }}{% endif %}</h3>
+            {% if sr_names.size > 0 %}
+            <p class="authors">{% for sr_name in sr_names %}<span class="sr-unit">{{ sr_name | escape | replace: 'Zhihao Dong', '<strong>Zhihao Dong</strong>' }}{% unless forloop.last %},{% endunless %}</span>{% unless forloop.last %}{{ ' ' }}{% endunless %}{% endfor %}</p>
+            {% endif %}
+            {% if sr_venue != '' or sr_details != '' or sr_date != '' %}
+            <p class="selected-venue">{{ sr_venue | escape }}{%- if sr_venue != '' -%}{% if sr_details != '' or sr_date != '' %}{{ ', ' }}{% endif %}{%- endif -%}
+              {%- if sr_details != '' -%}<span class="sr-unit">{{ sr_details | escape }}{% if sr_date != '' %},{% endif %}</span>{% if sr_date != '' %}{{ ' ' }}{% endif %}{%- endif -%}
+              {%- if sr_date != '' -%}<span class="selected-date">{{ sr_date | escape }}</span>{%- endif -%}</p>
+            {% endif %}
+            {% if sr_item.recognition and sr_item.recognition != '' %}
+            <p class="recognition"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 13 5 22l7-3 7 3-2.5-9" fill="#fff8e7"/><circle cx="12" cy="8.5" r="7" fill="#fff7e0"/><path d="m12 4.8 1.1 2.5 2.7.3-2 1.9.5 2.7L12 11l-2.3 1.2.5-2.7-2-1.9 2.7-.3Z" fill="currentColor" stroke="none"/></svg>{{ sr_item.recognition | escape }}</p>
+            {% endif %}
+            <p class="paper-links">{{ sr_links }}{% if sr_count != '' and sr_count == sr_integer and sr_number >= 0 %}<span class="citation-count">{{ sr_integer }} {% if sr_number == 1 %}citation{% else %}citations{% endif %}</span>{% endif %}</p>
+          </div>
+        </article>
+      {%- endfor -%}
     {%- endfor -%}
-  {%- endfor -%}
+  {%- endif -%}
 {%- endcapture -%}
 {%- assign sr_entries = sr_entries | strip -%}
 {%- if sr_entries != '' -%}

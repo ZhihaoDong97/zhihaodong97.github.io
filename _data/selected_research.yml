@@ -1,49 +1,61 @@
-- paper: 2026-cell-free-twc
+- title: 'Federated Learning Over Device-Centric Cell-Free Networks: A Long-Term Perspective'
+  authors: Zhihao Dong, Xu Zhu, Jie Cao, Chen-Khong Tham, Zhaohui Yang, and Vincent K. N. Lau
+  venue: IEEE Transactions on Wireless Communications
+  year: 2026
+  month: 1
   figure: /assets/images/selected-research/2026-cell-free-twc.svg
-  original: /assets/images/selected-research/2026-cell-free-twc-original.png
-  filename: TWC-2026-Cell-Free-Federated-Learning
+  alt: The server broadcasts a model to three devices over the DCCF network. Each device uses the
+    local model and private data to compute local gradients. Gradients travel back to the server
+    for a weighted average and a global model update.
+  link: https://ieeexplore.ieee.org/document/11235610
+  hidden: false
   width: 1200
   height: 684
-  alt: >-
-    The server broadcasts a model to three devices over the DCCF network. Each
-    device uses the local model and private data to compute local gradients.
-    Gradients travel back to the server for a weighted average and a global
-    model update.
-- paper: 2024-metaverse-book
+- title: 'Federated Learning for the Metaverse: Leveraging Artificial Intelligence for Enhanced Data
+    Privacy and Efficiency'
+  authors: Zhihao Dong, Jie Cao, Xu Zhu, Haiyong Zeng, and Agbotiname Lucky Imoize
+  venue: Advanced Metaverse Wireless Communication Systems
+  details: Chapter 12, IET
+  year: 2024
+  month: 12
   figure: /assets/images/selected-research/2024-metaverse-book.svg
-  original: /assets/images/selected-research/2024-metaverse-book-original.png
-  filename: IET-2024-Metaverse-Data-Privacy
+  alt: Clients A and B in the real world each map in real time to their own digital twins via wireless
+    links. Privacy exclusivity between the clients applies in both worlds. The digital twins support
+    the metaverse application. AI models support sensing and feedback, smart transmission, and data
+    fusion, analysis and application.
+  link: https://digital-library.theiet.org/doi/10.1049/PBTE112E_ch12
+  hidden: false
   width: 1200
   height: 770
-  alt: >-
-    Clients A and B in the real world each map in real time to their own digital
-    twins via wireless links. Privacy exclusivity between the clients applies in
-    both worlds. The digital twins support the metaverse application. AI models
-    support sensing and feedback, smart transmission, and data fusion, analysis
-    and application.
-- paper: 2023-task-oriented-metaverse
-  citations: 19
+- title: 'Task-Oriented Communications for Industrial Metaverse: Key Techniques and Open Challenges'
+  authors: Zhihao Dong, Xu Zhu, Jie Cao, Yufei Jiang, and Vincent K. N. Lau
+  venue: IEEE Internet of Things Magazine
+  year: 2023
+  month: 12
   figure: /assets/images/selected-research/2023-task-oriented-metaverse.svg
-  original: /assets/images/selected-research/2023-task-oriented-metaverse-original.png
-  filename: IoTM-2023-Industrial-Metaverse
+  alt: In the real world, industrial devices and mixed-reality users exchange data through three
+    access points connected to an edge data center. The physical machines are mirrored by digital
+    twins in the virtual world, with metaverse applications below.
+  link: https://ieeexplore.ieee.org/document/10364644
+  recognition: Among IEEE IoTM’s 50 most popular articles
+  citations: 19
+  hidden: false
   width: 1200
   height: 700
-  alt: >-
-    In the real world, industrial devices and mixed-reality users exchange data
-    through three access points connected to an edge data center. The physical
-    machines are mirrored by digital twins in the virtual world, with metaverse
-    applications below.
-  recognition: Among IEEE IoTM’s 50 most popular articles
-- paper: 2022-platoon-tvt
-  citations: 27
+- title: Dynamic Manager Selection Assisted Resource Allocation in URLLC With Finite Block Length
+    for 5G-V2X Platoons
+  authors: Zhihao Dong, Xu Zhu, Yufei Jiang, Haiyong Zeng, Zhongxiang Wei, Fu-Chun Zheng, and Ka-Cheong
+    Leung
+  venue: IEEE Transactions on Vehicular Technology
+  year: 2022
+  month: 11
   figure: /assets/images/selected-research/2022-platoon-tvt.svg
-  original: /assets/images/selected-research/2022-platoon-tvt-original.png
-  filename: TVT-2022-C-V2X-Platoons
+  alt: The cellular network has backhaul links to the remote driving operator and the roadside unit.
+    The roadside unit connects to the intelligent sensor over backhaul, and to the platoon and the
+    remotely driven car over radio. The sensor communicates with the automated car. A video link
+    connects a car and a bus. A pedestrian link connects another car and a pedestrian.
+  link: https://ieeexplore.ieee.org/document/9830052
+  citations: 27
+  hidden: false
   width: 1200
   height: 760
-  alt: >-
-    The cellular network has backhaul links to the remote driving operator and
-    the roadside unit. The roadside unit connects to the intelligent sensor over
-    backhaul, and to the platoon and the remotely driven car over radio. The
-    sensor communicates with the automated car. A video link connects a car and
-    a bus. A pedestrian link connects another car and a pedestrian.
