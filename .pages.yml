@@ -86,43 +86,97 @@ content:
     description: 每条用一句简短文字，尽量一行表达；避免长段落。
   list: true
 - name: selected_research
-  label: 精选研究引用次数
+  label: 精选研究
   type: file
   path: _data/selected_research.yml
-  list: true
+  list:
+    collapsible:
+      collapsed: true
+      summary: '第 {index} 项　{fields.title}'
   fields:
-  - name: paper
-    label: 成果标识
+  - name: title
+    label: 成果标题
     type: string
-    readonly: true
     required: true
+    description: 本栏目独立维护。新增、修改和删除均不影响「论文与著作」。
   - name: citations
     label: 引用次数
     type: number
-    description: 填写非负整数，如 128。留空时不显示，填 0 时显示 0 citations。
+    description: 填写非负整数。留空时不显示，填 0 时显示 0 citations。
     options:
       min: 0
-  - name: figure
-    type: string
-    hidden: true
-  - name: original
-    type: string
-    hidden: true
-  - name: filename
-    type: string
-    hidden: true
-  - name: width
-    type: number
-    hidden: true
-  - name: height
-    type: number
-    hidden: true
-  - name: alt
+  - name: authors
+    label: 作者
     type: text
-    hidden: true
-  - name: recognition
+    description: 按署名顺序填写，用英文逗号和空格分隔。Zhihao Dong 会自动加粗。
+  - name: venue
+    label: 期刊、会议或书名
     type: string
-    hidden: true
+  - name: details
+    label: 出版补充信息
+    type: string
+    description: 可填写章节、出版社或卷期等，如 Chapter 12, IET。年月在下方单独填写。
+  - name: year
+    label: 发表年份
+    type: number
+    description: 按年月从新到旧排列。同月按列表顺序展示，未填年份的成果排在最后。
+    options:
+      min: 1000
+      max: 9999
+  - name: month
+    label: 发表月份
+    type: number
+    description: 填写 1 至 12 的整数，网页会自动生成英文月份。留空时只显示年份。
+    options:
+      min: 1
+      max: 12
+  - name: figure
+    label: 研究配图
+    type: image
+    description: 可上传新图或选择已有配图。留空时文字占满整行。
+    options:
+      media: images
+      path: assets/images/selected-research
+  - name: alt
+    label: 配图替代文字
+    type: text
+    description: 简要说明图中展示的内容，供屏幕阅读器使用。留空时使用成果标题。
+  - name: link
+    label: 官方出版链接（Publisher）
+    type: string
+    description: 填写完整网址。各链接留空时，对应入口自动隐藏。
+  - name: arxiv
+    label: arXiv 链接
+    type: string
+  - name: pdf
+    label: PDF 附件
+    type: file
+    options:
+      media: documents
+  - name: code
+    label: 代码链接（Code）
+    type: string
+  - name: recognition
+    label: 荣誉或亮点
+    type: string
+    description: 如入选热门论文。留空时不显示奖章和文字。
+  - name: hidden
+    label: 暂时隐藏这项成果
+    type: boolean
+    default: false
+    description: 仅控制精选研究的网页展示。隐藏全部条目时，该栏目及其导航入口会一并隐藏。
+  - name: width
+    label: 图片原始宽度（可选）
+    type: number
+    description: 可留空。与原始高度一起填写可在图片加载前预留位置，不改变显示宽度。
+    options:
+      min: 1
+  - name: height
+    label: 图片原始高度（可选）
+    type: number
+    description: 更换配图时可同时清空宽度和高度，由浏览器自动识别。
+    options:
+      min: 1
 - name: papers
   label: 论文与著作
   type: collection
